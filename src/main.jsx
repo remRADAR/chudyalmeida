@@ -13,6 +13,7 @@ import './styles/animation.css';
 import './styles/reconstruction.css';
 import './styles/modern-pass.css';
 import './styles/chudy.css';
+import './styles/chudy-home.css';
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
@@ -23,4 +24,3 @@ createRoot(document.getElementById('root')).render(
     </BrowserRouter>
   </React.StrictMode>,
 );
-

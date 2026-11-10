@@ -35,3 +35,9 @@ Three possible directions were considered: **After-dark Maputo editorial** (0.04
 ## Constraints
 
 No approved portrait, release cover, booking contact or production-credit sheet was found in the public sources checked. The first repo version must remain honest about those gaps.
+
+## Homepage reference adaptation
+
+The supplied mobile reference is the approved homepage composition for this phase. It is implemented as a centered, black, vertically stacked layout: portrait hero and oversized artist name; a compact voice-note control; a six-destination music/video platform rail; a centered artist bio; a rounded Spotify-style green player with the five public *Unshakable* tracks; and a rounded red-edged official YouTube card. The page is responsive, preserves the same order on narrow devices, and remains centered within a constrained reading width on larger screens.
+
+The voice-note control is UI-ready and visually functional, but it does not claim to contain Chudy’s voice until an approved recording is supplied. The supplied reference image is used to create the hero crop; no unrelated artwork is reused as Chudy’s identity.
