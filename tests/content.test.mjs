@@ -21,12 +21,12 @@ const everything = JSON.stringify({
   artist, career, soloReleases, collaborations, press, videos, channels, sources,
 });
 
-test('artist name is always "Teeroy Tyobee"', () => {
-  assert.equal(artist.displayName, 'Teeroy Tyobee');
+test('artist name is always "Chudy Almeida"', () => {
+  assert.equal(artist.displayName, 'Chudy Almeida');
 
-  // Case-SENSITIVE so the correct spelling "Teeroy" is not a false positive:
+  // Case-SENSITIVE so the correct spelling must not become a false positive:
   // these are the real mis-spellings the requirement forbids.
-  const badSpellings = [/TeeRoy/, /Tee Roy/, /Tee-Roy/, /TEEROY/, /TEE ROY/, /TeeroyTyobee/];
+  const badSpellings = [/ChudyAlmeida/, /CHUDY ALMEIDA/, /ChudyAlmeida/];
   for (const bad of badSpellings) {
     assert.ok(!bad.test(everything), `forbidden spelling found: ${bad}`);
   }
@@ -35,7 +35,7 @@ test('artist name is always "Teeroy Tyobee"', () => {
 test('the name never appears in all-caps, which would break the casing rule', () => {
   // URLs are slugs and exempt; visible copy must keep the mixed case.
   const withoutUrls = everything.replace(/https?:\/\/[^"']+/g, '');
-  assert.ok(!/TEEROY\s+TYOBEE/.test(withoutUrls), 'name must not be rendered in all caps in content');
+  assert.ok(!/CHUDY\s+ALMEIDA/.test(withoutUrls), 'name must not be rendered in all caps in content');
 });
 
 test('display name has exactly two words, both capitalised', () => {
@@ -92,6 +92,8 @@ test('every outbound link is https and points at a known official host', () => {
     'www.nta.ng',
     'thenationonlineng.net',
     'musicinafrica.net',
+    'www.portaldamusica.org.mz',
+    'mozentretenimento.co.mz',
   ];
 
   const urls = [
@@ -112,7 +114,7 @@ test('every outbound link is https and points at a known official host', () => {
 
 test('the EPK and current public profiles are represented', () => {
   const ids = new Set(artist.profileLinks.map((profile) => profile.id));
-  for (const id of ['spotify', 'youtube', 'instagram', 'facebook', 'appleMusic', 'x', 'tiktok', 'threads', 'linktree']) {
+  for (const id of ['spotify', 'youtube', 'instagram', 'facebook', 'appleMusic', 'audiomack']) {
     assert.ok(ids.has(id), `${id} should be represented in the public profile archive`);
     assert.ok(artist.links[id], `${id} should have a verified destination`);
   }
@@ -126,17 +128,17 @@ test('uncertain catalogue records are flagged, not asserted', () => {
   }
 });
 
-test('the disputed debut chronology is flagged for review', () => {
-  const disputed = career.find((c) => c.id === 'first-single');
-  assert.ok(disputed, 'the disputed debut entry must exist');
-  assert.equal(disputed.status, 'needs-review');
+test('the documented profile chronology is represented', () => {
+  const current = career.find((c) => c.id === 'unshakable');
+  assert.ok(current, 'the current project entry must exist');
+  assert.equal(current.status, 'confirmed');
 });
 
 test('no award claim, birth year or booking contact is published', () => {
   assert.ok(!/award/i.test(JSON.stringify(career)), 'no award may be stated as fact');
   assert.equal(artist.contact.booking, null);
   assert.equal(artist.contact.press, null);
-  assert.equal(artist.contact.management, null);
+  assert.match(artist.contact.management, /@/);
 });
 
 test('press items without a URL carry an explanation', () => {
@@ -157,10 +159,10 @@ test('only videos with a validated platform id are listed', () => {
   }
 });
 
-test('supplied portrait is not mislabeled as placeholder photography', () => {
+test('uncleared portrait is explicitly labeled as placeholder photography', () => {
   assert.equal(photography.length, 1, 'only the supplied portrait is present');
-  assert.equal(photography[0].isPlaceholder, false);
-  assert.match(photography[0].rightsNote, /publication clearance (remain|remains) outstanding/i);
+  assert.equal(photography[0].isPlaceholder, true);
+  assert.match(photography[0].rightsNote, /cleared asset/i);
 });
 
 test('the featured release exists and comes from the solo set', () => {

@@ -1,15 +1,11 @@
-/** Site-level copy and navigation. Kept out of components so wording is editable in one place. */
+/** Site-level copy and navigation. */
 export const site = {
-  title: 'Teeroy Tyobee',
+  title: 'Chudy Almeida',
   tagline: 'Official artist portfolio',
-  description:
-    'The official portfolio of Teeroy Tyobee — a Nigerian singer and songwriter from the Tiv Nation of Benue State. Catalogue, press, media and press kit.',
-  url: 'https://teeroytyobee.com',
-  /** Attributed art direction disclosure shown in the footer. */
-  artDirectionNote:
-    'The supplied artist portraits are used for this preview; final publication clearance remains outstanding.',
+  description: 'The official portfolio of Chudy Almeida — a Mozambican singer and songwriter from Maputo. Catalogue, press, media and artist profile.',
+  url: 'https://chudyalmeida.com',
+  artDirectionNote: 'This first visual direction is an editorial study for the artist. Portraits and release artwork remain placeholders until cleared assets are supplied.',
 };
-
 export const nav = [
   { to: '/', label: 'Home', index: '01' },
   { to: '/catalog', label: 'Catalog', index: '02' },
@@ -17,27 +13,13 @@ export const nav = [
   { to: '/media', label: 'Media', index: '04' },
   { to: '/artist', label: 'Artist', index: '05' },
 ];
-
 export const homeCopy = {
-  eyebrow: 'Independent · Benue State, Nigeria',
+  eyebrow: 'Maputo · Mozambique · Global citizen',
   catalogLabel: 'Latest release',
   mediaHeading: 'On screen',
-  mediaLede: 'Official visuals, released through the artist’s own channel.',
+  mediaLede: 'Official visuals and uploads from Chudy Almeida’s public channel.',
   pressHeading: 'In print',
-  pressLede: 'Selected coverage, newest first.',
-  /**
-   * Drifting band under the hero. Descriptive only — no claims, no numbers,
-   * nothing that would need verifying. Kept here so the wording is editable
-   * without touching the component.
-   */
-  marqueeItems: [
-    'Teeroy Tyobee',
-    'Afro-fusion',
-    'Tiv Nation',
-    'Benue State',
-    'Independent',
-    'Royz Houz',
-  ],
+  pressLede: 'Selected public profiles and coverage.',
+  marqueeItems: ['Chudy Almeida', 'Marrabenta', 'Afrobeat', 'Amapiano', 'Maputo', 'Unshakable'],
 };
-
 export default { site, nav, homeCopy };

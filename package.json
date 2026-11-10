@@ -1,9 +1,9 @@
 {
-  "name": "teeroy-tyobee-portfolio",
+  "name": "chudy-almeida-portfolio",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Official artist portfolio for Teeroy Tyobee — music, catalog, press, media and EPK.",
+  "description": "Official artist portfolio for Chudy Almeida — music, catalog, press, media and EPK.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

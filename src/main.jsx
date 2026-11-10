@@ -12,6 +12,7 @@ import './styles/motion.css';
 import './styles/animation.css';
 import './styles/reconstruction.css';
 import './styles/modern-pass.css';
+import './styles/chudy.css';
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>

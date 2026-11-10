@@ -6,7 +6,7 @@ import { Verified } from '../components/ReleaseRow.jsx';
 import { ChevronIcon, DownloadIcon, ExternalIcon } from '../components/Icons.jsx';
 import { art } from '../lib/artwork.js';
 
-const EPK_PATH = '/downloads/teeroy-tyobee-epk.pdf';
+const EPK_PATH = '/downloads/chudy-almeida-epk.pdf';
 
 export default function Artist() {
   const ref = useRevealOnMount();
@@ -60,7 +60,7 @@ export default function Artist() {
                 </div>
                 <div>
                   <dt>Based</dt>
-                  <dd>Benue State, Nigeria</dd>
+                  <dd>{artist.originLine}</dd>
                 </div>
                 <div>
                   <dt>Label</dt>
@@ -90,7 +90,7 @@ export default function Artist() {
               <p className="eyebrow">Career</p>
               <h2 className="h2" id="career-heading">The record so far</h2>
             </div>
-            <p className="micro">Oldest to newest · disputed entries flagged</p>
+            <p className="micro">Oldest to newest · source-backed entries flagged</p>
           </div>
 
           <div className="timeline" data-reveal data-reveal-delay="1">

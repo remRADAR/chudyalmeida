@@ -1,58 +1,10 @@
-/**
- * Approved/local image inventory. The portrait is carried forward from the
- * other repo branch; release covers are sourced from the artist’s Apple Music
- * catalog and stored under public/media/covers.
- */
-const PORTRAIT = '/media/artist-hero.jpeg';
-const PROFILE_PORTRAIT = '/media/artist-profile.jpg';
-const IEMBER_PORTRAIT = '/media/iember-portrait.jpg';
-
+/** Artwork registry. Real-person imagery remains intentionally unrendered until cleared. */
+const PLACEHOLDER = '/media/placeholder-art.svg';
+const placeholder = (alt) => ({ src: PLACEHOLDER, alt, width: 1200, height: 1200 });
 export const art = {
-  artistPortrait: {
-    src: PORTRAIT,
-    sizes: '100vw',
-    alt: 'Portrait of Teeroy Tyobee; final publication clearance is pending.',
-    width: 1536,
-    height: 1920,
-  },
-  profilePortrait: {
-    src: PROFILE_PORTRAIT,
-    sizes: '(min-width: 940px) 38vw, 100vw',
-    alt: 'Portrait of Teeroy Tyobee in a white outfit and red patterned head covering.',
-    width: 1800,
-    height: 2250,
-  },
-  heroWide: {
-    src: PORTRAIT,
-    sizes: '100vw',
-    alt: '',
-    width: 1536,
-    height: 1920,
-  },
-  heroPortrait: {
-    src: PORTRAIT,
-    sizes: '(min-width: 940px) 34vw, 100vw',
-    alt: '',
-    width: 1536,
-    height: 1920,
-  },
-  iemberPortrait: {
-    src: IEMBER_PORTRAIT,
-    sizes: '(min-width: 940px) 42vw, 100vw',
-    alt: 'Teeroy Tyobee in a white outfit and red patterned head covering, photographed for the IEMBER project.',
-    width: 1800,
-    height: 2250,
-  },
-  mic: {
-    src: PORTRAIT,
-    sizes: '(min-width: 940px) 30vw, 50vw',
-    alt: 'Portrait of Teeroy Tyobee.',
-    width: 1536,
-    height: 1920,
-  },
+  heroWide: placeholder('Abstract placeholder artwork pending an approved Chudy Almeida portrait.'),
+  artistPortrait: placeholder('Chudy Almeida portrait pending artist approval.'),
+  profilePortrait: placeholder('Chudy Almeida portrait pending artist approval.'),
+  iemberPortrait: placeholder('Abstract placeholder artwork for the selected release.'),
 };
-
-export function photography(key) {
-  if (key === 'artist-portrait') return { ...art.artistPortrait, cell: 'gallery__cell--tall' };
-  return { ...art.artistPortrait, cell: 'gallery__cell--tall' };
-}
+export default art;

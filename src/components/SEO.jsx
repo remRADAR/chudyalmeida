@@ -6,27 +6,27 @@ import { site } from '../content/site.js';
 const pageMeta = {
   '/': {
     title: `${artist.displayName} — Official Artist Portfolio`,
-    description: 'The official home of Teeroy Tyobee: Afro-fusion music, the IEMBER (JOY) project, official videos, press coverage and artist profiles.',
+    description: 'The official home of Chudy Almeida: Maputo-rooted music, the Unshakable EP, official videos, public profiles and artist information.',
     type: 'website',
   },
   '/catalog': {
     title: `Music Catalogue — ${artist.displayName}`,
-    description: `Explore the official catalogue of ${artist.displayName}, including IEMBER (JOY), singles and collaborations released through Royz Houz.`,
+    description: `Explore the official catalogue of ${artist.displayName}, including Unshakable, singles and early releases from the public platform catalogue.`,
     type: 'website',
   },
   '/press': {
     title: `Press & Features — ${artist.displayName}`,
-    description: `Verified interviews, features and public coverage of ${artist.displayName}, including IEMBER (JOY), Mama Africa and Wise Up.`,
+    description: `Verified public profiles and coverage of ${artist.displayName}, including Unshakable, Matimba and her Maputo roots.`,
     type: 'website',
   },
   '/media': {
     title: `Official Videos & Media — ${artist.displayName}`,
-    description: `Watch official Teeroy Tyobee videos, Wan Tiv, GRIND, AUTOMATIC, Wise Up and more from the artist’s verified YouTube channel.`,
+    description: `Watch official Chudy Almeida videos including Matimba, Catch Your Vibe, If I Have You and Nakurandza from the artist’s public YouTube channel.`,
     type: 'website',
   },
   '/artist': {
     title: `Artist Profile — ${artist.displayName}`,
-    description: `Read the artist profile for ${artist.displayName}, a Nigerian singer, songwriter and performer from the Tiv Nation of Benue State.`,
+    description: `Read the artist profile for ${artist.displayName}, a Mozambican singer and songwriter from Maputo.`,
     type: 'profile',
   },
 };

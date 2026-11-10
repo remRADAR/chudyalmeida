@@ -51,7 +51,7 @@ const shellCandidates = [
 
 const executablePath = shellCandidates.find((p) => existsSync(p));
 
-const outDir = 'docs/visual-parity/teeroy';
+const outDir = 'docs/visual-parity/chudy';
 await mkdir(outDir, { recursive: true });
 
 const browser = await chromium.launch({

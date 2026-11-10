@@ -1,29 +1,37 @@
-# Teeroy editorial reconstruction — implementation plan
+# Chudy Almeida — implementation plan
 
 ## Outcome
 
-Rebuild the Teeroy Tyobee React portfolio around the observable layout language of the public Gojett Framer reference while retaining Teeroy's verified content, five primary destinations, release data, source checks, playback behavior, EPK generation, responsive behavior and reduced-motion support. Keep work on a dedicated feature branch. Do not change production, merge to `main`, change DNS/hosting or deploy publicly.
+Adapt the cloned editorial portfolio baseline into a source-aware official artist portfolio for Chudy Almeida. Keep the reusable React/Vite architecture, five primary destinations, release detail pages, EPK surface, media archive, reduced-motion support and verified external links. Do not publish until artist or management approves the identity, photography and final brand system.
 
 ## Implementation approach
 
-Use the most complete compatible baseline, `feat/teeroy-framer-reconstruction`, which continues `feat/gojett-theme` and contains the React 18/Vite/React Router app, source-aware content model, detail pages, EPK generator, tests, licensed display font and responsive harness. Keep Home, Catalog, Press, Media and Artist/EPK, plus release details.
+Use the existing editorial shell and replace all artist-specific data with Chudy Almeida’s verified profile, catalogue and public channels. Keep the content model source-aware: every biography, release, press item and media item points back to a source record or is explicitly marked as pending. Current artwork remains abstract/placeholder where a cleared Chudy image is not available; the site must not generate a lookalike of a real person.
 
-Reconstruct the visible hierarchy as a compact editorial header, oversized artist masthead, cinematic lead stage, concise profile introduction, selected-work index, press/media feature and direct contact/channel close. Use a near-black/off-white system, condensed display type, fine rules, open image-led proportions and restrained hover/reveal feedback. The selected-work preview changes release title and metadata on pointer hover or keyboard focus. As cleared covers are unavailable, the panel remains a visibly labelled placeholder rather than fabricating a release-image swap. Respect reduced motion and retain the user-requested intermittent, decorative masthead glitch.
+## Design direction
 
-The repository records the only artist portrait as having publication clearance pending and contains no approved release covers, press images or other cleared artist photography. Do not render that portrait or use the reference photographer's images. Keep the existing single verified official YouTube source and do not manufacture audio streams or describe it as a multi-track radio.
+Three possible directions were considered: **After-dark Maputo editorial** (0.04), **Solar marrabenta poster** (0.07), and **Soft-focus global songwriter diary** (0.06). Choose **After-dark Maputo editorial**.
+
+- **Design movement:** contemporary independent-music editorial with African poster typography and dossier-like archive structure.
+- **Core principles:** name-first hierarchy; catalogue as chronology; explicit source and platform states; cinematic restraint.
+- **Color philosophy:** near-black and warm bone create a late-night listening room; papaya coral adds a confident, ownable pulse without reducing the artist to a generic “tropical” palette.
+- **Layout paradigm:** asymmetrical editorial stages, offset release cards, ruled indexes and a left-to-right reading path rather than centered dashboard grids.
+- **Signature elements:** oversized condensed wordmark, thin archive rules, coral signal marks and subtle grain.
+- **Interaction philosophy:** hover and focus reveal context, not decoration; every motion should clarify a release, source or destination.
+- **Animation:** slow stage drift, restrained line reveals, crossfading selected work, and complete reduced-motion fallbacks.
+- **Typography system:** condensed poster face for the artist name and section titles; Georgia-like editorial serif for release names; system sans/mono for metadata.
+- **Brand essence:** a Maputo-rooted singer-songwriter carrying intimate, rhythmic music into a global frame. Personality: magnetic, grounded, open.
+- **Brand voice:** direct, warm, self-possessed. Example lines: “Strength, in motion.” / “Follow the signal.”
+- **Wordmark & logo:** a compact “CA” monogram built from a split vertical stroke and circular counter, paired with the full uppercase name.
+- **Signature brand color:** Papaya Coral `#ff6b4a`.
 
 ## Project structure
 
-- `src/App.jsx`: shared app shell and retained route declarations.
-- `src/components/Layout.jsx`: header, mobile navigation, latest-release teaser and footer.
-- `src/pages/`: home, catalog, release detail, press, media, artist/EPK.
-- `src/content/`: artist identity, releases, press, media and verified-source records.
-- `src/lib/`: catalog ordering, motion utilities and verified media behavior.
-- `src/styles/`: legacy component styles plus `reconstruction.css` for the new visual system.
-- `tests/`: existing editorial/content integrity suite.
-- `scripts/`: EPK generation and responsive/browser checks.
-- `docs/`: public reference analysis, baseline audit, parity matrix, motion report, discrepancy report, test results and current-app screenshots.
+- `src/content/`: source-aware Chudy identity, catalogue, media, press and citation records.
+- `src/pages/`: home, catalogue, release detail, press, media and artist/EPK views.
+- `src/styles/`: inherited editorial system plus Chudy-specific palette overrides.
+- `docs/chudy-almeida-source-of-truth.md`: maintained evidence and open questions.
 
-## Material constraints
+## Constraints
 
-The supplied Framer remix redirects to login in the available browser. No editable project structure, original frame/layer hierarchy, component variants, design tokens or native Teeroy Framer project can be verified or created until authenticated editor access is available. The public reference and Teeroy screenshots are compared by page structure and state, not represented as pixel-perfect source parity. Approved image assets and any direct source audio beyond the single validated video remain necessary dependencies.
+No approved portrait, release cover, booking contact or production-credit sheet was found in the public sources checked. The first repo version must remain honest about those gaps.

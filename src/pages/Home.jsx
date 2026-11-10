@@ -23,16 +23,16 @@ export default function Home() {
   const recent = sortedSolo.filter((release) => release.id !== featured.id).slice(0, 4);
   const [selectedWork, setSelectedWork] = useState(featured);
   const [videoLoaded, setVideoLoaded] = useState(false);
-  const currentPress = press.filter((item) => /iember|joy|debut ep/i.test(`${item.title} ${item.summary}`));
+  const currentPress = press.filter((item) => /unshakable|matimba/i.test(`${item.title} ${item.summary}`));
   const featuredVideo = videos.find((video) => video.videoId === featured.videoId);
-  const leadVideo = videos.find((video) => video.id === 'wan-tiv-visualizer') ?? videos[0];
+  const leadVideo = videos.find((video) => video.id === 'matimba-official') ?? videos[0];
 
   return (
     <main id="main" className="editorial-home">
       <section className="masthead" aria-labelledby="hero-title">
         <p className="masthead__kicker">{homeCopy.eyebrow}</p>
         <h1 className="masthead__title" id="hero-title">
-          <span>Teeroy</span>{' '}<span data-text="Tyobee">Tyobee</span>
+          <span>Chudy</span>{' '}<span data-text="Almeida">Almeida</span>
         </h1>
         <div className="masthead__stage" role="group" aria-label={`Latest release: ${featured.title}`}>
           <img className="masthead__stage-image" src={art.heroWide.src} alt="" width={art.heroWide.width} height={art.heroWide.height} />
@@ -43,9 +43,9 @@ export default function Home() {
             <Link className="masthead__cta" to={`/catalog/${featured.id}`}>
               Explore the release <ArrowIcon />
             </Link>
-            <div className="masthead__stores" aria-label="Listen to Teeroy Tyobee on official platforms">
+            <div className="masthead__stores" aria-label="Listen to Chudy Almeida on official platforms">
               {storeLinks.map((store) => (
-                <a className="masthead__store" href={store.url} key={store.key} target="_blank" rel="noopener noreferrer" aria-label={`Open Teeroy Tyobee on ${store.label}`}>
+                <a className="masthead__store" href={store.url} key={store.key} target="_blank" rel="noopener noreferrer" aria-label={`Open Chudy Almeida on ${store.label}`}>
                   <PlatformIcon kind={store.kind} />
                   <span className="masthead__store-label" aria-hidden="true">{store.label}</span>
                 </a>
@@ -107,13 +107,13 @@ export default function Home() {
             <strong className="editorial-work__preview-swap" key={`title-${selectedWork.id}`}>{selectedWork.title}</strong>
           </div>
         </div>
-        <p className="editorial-work__note">Solo releases shown newest first. Collaborations remain separately listed in the catalogue.</p>
+        <p className="editorial-work__note">Releases shown newest first. Sources and open questions remain visible in the artist file.</p>
       </section>
 
       <section className="editorial-band" id="story" aria-label="Artist identity">
         <div>
           <p className="micro">{artist.roleLine}</p>
-          <h2>Story first.<br /><em>Always.</em></h2>
+          <h2>Strength in<br /><em>motion.</em></h2>
         </div>
         <div className="editorial-band__copy">
           <p>{artist.longBio[0]}</p>
@@ -128,8 +128,8 @@ export default function Home() {
         <div className="editorial-section-head">
           <p className="micro">Current project / 03</p>
           <div>
-            <h2 className="poster poster--section" id="journal-heading">IEMBER in the press</h2>
-            <p className="editorial-press__lede">Current updates and mentions of the highlighted project.</p>
+            <h2 className="poster poster--section" id="journal-heading">Chudy in the press</h2>
+            <p className="editorial-press__lede">Current public profiles and mentions of the artist.</p>
           </div>
           <Link className="editorial-link" to="/press">All coverage <ArrowIcon /></Link>
         </div>

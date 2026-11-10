@@ -1,251 +1,56 @@
-/**
- * Catalogue — SOLO releases and COLLABORATIONS are kept in separate arrays so a
- * visitor (and the site build) can never blur the two.
- *
- * Ordering rule: newest first. `sortDate` (YYYY-MM-DD) is the authoritative key;
- * it falls back to the year when only a year is documented. Never reorder by hand —
- * `sortReleases()` in src/lib/catalog.js does the sorting.
- *
- * `verified`:
- *   true  → a working official destination was confirmed
- *   false → destination is a platform artist page, or the record still needs
- *           confirmation (e.g. exact split-artist credit). The UI labels these.
- */
+/** Chudy Almeida catalogue, newest first. Exact release dates are used only when a platform documents them. */
 export const soloReleases = [
   {
-    id: 'iember-joy',
-    title: 'IEMBER (JOY)',
-    kind: 'EP',
-    year: 2026,
-    sortDate: '2026-10-02',
-    trackCount: 6,
-    featured: true,
-    summary:
-      'A six-track Afro-fusion project about finding happiness after struggle, with Tiv heritage at its centre. The title comes from the Tiv word for joy.',
-    tracks: ['JOY (Iember)', 'Mama Africa', 'Wan Tiv', 'Automatic', 'Happy Child', 'Grind'],
-    verified: true,
-    artwork: 'iember',
+    id: 'unshakable', title: 'Unshakable', kind: 'EP', year: 2026, sortDate: '2026-07-04', trackCount: 5, featured: true,
+    summary: 'A five-song EP shaped around strength, intimacy and forward motion.',
+    tracks: ['Matimba', 'Guilty Pleasure', 'Wine Me Slow', 'Soulmate', 'Mama'], verified: true, artwork: 'unshakable',
     links: [
-      { platform: 'Apple Music', url: 'https://music.apple.com/us/artist/teeroy-tyobee/1532919321', verified: true },
-      { platform: 'Amazon Music', url: 'https://music.amazon.com/artists/B08JQQ7N2K/teeroy-tyobee', verified: true },
-    ],
-    note: null,
+      { platform: 'Audiomack', url: 'https://audiomack.com/chudy-almeida/album/unshakable', verified: true },
+      { platform: 'Apple Music', url: 'https://music.apple.com/us/album/unshakable-ep/6780721631', verified: true },
+      { platform: 'Spotify', url: 'https://open.spotify.com/album/4bhuXgfrnQkj41xdiqRLEh', verified: true },
+    ], note: null,
   },
   {
-    id: 'mama-africa',
-    title: 'Mama Africa',
-    kind: 'Single',
-    year: 2026,
-    sortDate: '2026-05-08',
-    featured: false,
-    summary:
-      'Lead single from the EP — a celebration of African culture, heritage, strength and resilience.',
-    verified: true,
-    artwork: 'mama-africa',
+    id: 'issues', title: 'Issues', kind: 'Single', year: 2026, sortDate: '2026-05-05', featured: false,
+    summary: 'A 2026 single credited to Chudy Almeida across streaming platforms.', verified: true, artwork: 'issues',
     links: [
-      { platform: 'Apple Music', url: 'https://music.apple.com/us/album/mama-africa-single/6768908026', verified: true },
-      { platform: 'Audiomack', url: 'https://audiomack.com/teeroytyobee/song/mama-africa', verified: true },
-    ],
-    note: null,
+      { platform: 'Apple Music', url: 'https://music.apple.com/us/album/issues/1896160343?i=6766006709', verified: true },
+      { platform: 'Spotify', url: 'https://open.spotify.com/album/4QcWKOc476J2SqByuaPOi0', verified: true },
+      { platform: 'YouTube', url: 'https://www.youtube.com/watch?v=OmsLOmu-hMc', verified: true },
+    ], note: null,
   },
   {
-    id: 'wise-up',
-    title: 'Wise Up',
-    kind: 'Single',
-    year: 2025,
-    sortDate: '2025-05-23',
-    featured: false,
-    summary:
-      'A socially conscious record addressing mental emancipation and the need to challenge limiting narratives.',
-    verified: true,
-    artwork: 'wise-up',
-    videoId: 'MGyqosp3l7A',
-    videoUrl: 'https://www.youtube.com/watch?v=MGyqosp3l7A',
+    id: 'nobody-do-me-like-you', title: 'Nobody Do Me Like You', kind: 'Single', year: 2024, sortDate: '2024-04-15', featured: false,
+    summary: 'A 2024 single listed across Chudy Almeida’s official platform catalogue.', verified: true, artwork: 'nobody-do-me-like-you',
     links: [
-      { platform: 'Apple Music', url: 'https://music.apple.com/us/artist/teeroy-tyobee/1532919321', verified: true },
-      { platform: 'Amazon Music', url: 'https://music.amazon.com/artists/B08JQQ7N2K/teeroy-tyobee', verified: true },
-    ],
-    note: null,
+      { platform: 'Apple Music', url: 'https://music.apple.com/us/album/nobody-do-me-like-you-single/1741349577', verified: true },
+      { platform: 'Spotify', url: 'https://open.spotify.com/album/7fFWYHFvSx7dl16oJeYZuW', verified: true },
+    ], note: null,
   },
   {
-    id: 'one-for-the-road',
-    title: 'One for the Road',
-    kind: 'Single',
-    year: 2024,
-    sortDate: '2024-01-01',
-    featured: false,
-    summary: null,
-    verified: false,
-    artwork: 'one-for-the-road',
+    id: 'catch-your-vibe', title: 'Catch Your Vibe', kind: 'Single', year: 2022, sortDate: '2022-09-01', featured: false,
+    summary: 'A collaboration with Benzine listed on Apple Music and the artist’s official YouTube channel.', verified: true, artwork: 'catch-your-vibe',
     links: [
-      { platform: 'Apple Music', url: 'https://music.apple.com/us/artist/teeroy-tyobee/1532919321', verified: true },
-    ],
-    note: 'Release month not documented — sorted by year only.',
+      { platform: 'Apple Music', url: 'https://music.apple.com/us/album/catch-your-vibe-feat-benzine-single/1644095733', verified: true },
+      { platform: 'YouTube', url: 'https://www.youtube.com/watch?v=P16HarTR3bo', verified: true },
+    ], note: null,
   },
   {
-    id: 'better-man',
-    title: 'Better Man',
-    kind: 'Single',
-    year: 2024,
-    sortDate: '2024-01-01',
-    featured: false,
-    summary: null,
-    verified: false,
-    artwork: 'better-man',
+    id: 'self-love', title: 'Self Love', kind: 'Single', year: 2021, sortDate: '2021-08-20', featured: false,
+    summary: 'Early catalogue material listed on Apple Music and Spotify.', verified: true, artwork: 'self-love',
     links: [
-      { platform: 'Apple Music', url: 'https://music.apple.com/us/artist/teeroy-tyobee/1532919321', verified: true },
-    ],
-    note: 'Release month not documented — sorted by year only.',
+      { platform: 'Apple Music', url: 'https://music.apple.com/us/album/self-love-single/1582666045', verified: true },
+      { platform: 'Spotify', url: 'https://open.spotify.com/album/5XI7MDpkAApMrXxB0KnZHO', verified: true },
+    ], note: null,
   },
   {
-    id: 'one-call',
-    title: 'One Call',
-    kind: 'Single',
-    year: 2024,
-    sortDate: '2024-01-01',
-    featured: false,
-    summary: null,
-    verified: false,
-    artwork: 'one-call',
-    links: [
-      { platform: 'Apple Music', url: 'https://music.apple.com/us/artist/teeroy-tyobee/1532919321', verified: true },
-    ],
-    note: 'Release month not documented — sorted by year only.',
-  },
-  {
-    id: 'good-old-days',
-    title: 'Good Old Days',
-    kind: 'Single',
-    year: 2023,
-    sortDate: '2023-07-28',
-    featured: false,
-    summary: 'Featured by TooXclusive in July 2024; the original release is catalogued as 2023.',
-    verified: false,
-    artwork: 'good-old-days',
-    links: [
-      { platform: 'Apple Music', url: 'https://music.apple.com/us/artist/teeroy-tyobee/1532919321', verified: true },
-    ],
-    note: 'The TooXclusive article URL is unconfirmed and therefore not linked.',
-  },
-  {
-    id: 'heaven',
-    title: 'Heaven',
-    kind: 'Single',
-    year: 2023,
-    sortDate: '2023-01-01',
-    featured: false,
-    summary: null,
-    verified: true,
-    artwork: 'heaven',
-    links: [
-      { platform: 'Apple Music', url: 'https://music.apple.com/us/album/heaven-single/1690552034', verified: true },
-    ],
-    note: 'Release month not documented — sorted by year only.',
-  },
-  {
-    id: 'we-are',
-    title: 'We Are',
-    kind: 'Single',
-    year: 2022,
-    sortDate: '2022-01-01',
-    featured: false,
-    summary: null,
-    verified: true,
-    artwork: 'we-are',
-    links: [
-      { platform: 'Apple Music', url: 'https://music.apple.com/us/album/we-are-single/1647880814', verified: true },
-    ],
-    note: 'Release month not documented — sorted by year only.',
+    id: 'sonho-e-vida', title: 'Sonho e Vida', kind: 'Album', year: 2017, sortDate: '2017-01-01', featured: false,
+    summary: 'Portal da Música lists this release with producer Vidisco in 2017; the full track list is not reproduced here.', verified: false, artwork: 'sonho-e-vida',
+    links: [{ platform: 'Portal da Música', url: 'https://www.portaldamusica.org.mz/pt/base-de-dados/musicos/chudy-almeida/', verified: true }],
+    note: 'Year is documented; exact release date and full catalogue metadata require distributor confirmation.',
   },
 ];
 
-export const collaborations = [
-  {
-    id: 'tee-totti',
-    title: 'Tee Totti',
-    kind: 'Collaboration',
-    year: 2026,
-    sortDate: '2026-01-01',
-    featured: false,
-    credit: 'with Bono Badja',
-    summary:
-      'Listed on Apple Music as a collaboration with Bono Badja. The exact split-artist credit and any alternate versions still need distributor confirmation.',
-    verified: false,
-    artwork: 'tee-totti',
-    links: [
-      { platform: 'Apple Music', url: 'https://music.apple.com/us/artist/teeroy-tyobee/1532919321', verified: true },
-    ],
-    note: 'Credit to be confirmed.',
-  },
-  {
-    id: 'my-hands',
-    title: 'My Hands',
-    kind: 'Collaboration',
-    year: 2025,
-    sortDate: '2025-01-01',
-    featured: false,
-    credit: 'with Atela',
-    summary: 'A collaborative single listed in the current platform catalogue.',
-    verified: false,
-    artwork: 'my-hands',
-    links: [
-      { platform: 'Apple Music', url: 'https://music.apple.com/us/artist/teeroy-tyobee/1532919321', verified: true },
-    ],
-    note: 'Release month not documented.',
-  },
-  {
-    id: 'udoo',
-    title: 'Udoo',
-    kind: 'Featured appearance',
-    year: 2025,
-    sortDate: '2025-01-01',
-    featured: false,
-    credit: 'Eddy Montana featuring Teeroy Tyobee',
-    summary: 'Appears on Eddy Montana’s catalogue as a featured artist.',
-    verified: false,
-    artwork: 'udoo',
-    links: [
-      { platform: 'Apple Music', url: 'https://music.apple.com/us/artist/teeroy-tyobee/1532919321', verified: true },
-    ],
-    note: 'Release month not documented.',
-  },
-  {
-    id: 'three-star-general',
-    title: '3 Star General',
-    kind: 'Featured appearance',
-    year: 2025,
-    sortDate: '2025-01-01',
-    featured: false,
-    credit: 'featuring Noobvee & Teeroy Tyobee',
-    summary: 'A featured appearance listed in the artist’s platform catalogue.',
-    verified: false,
-    artwork: 'three-star-general',
-    links: [
-      { platform: 'Apple Music', url: 'https://music.apple.com/us/artist/teeroy-tyobee/1532919321', verified: true },
-    ],
-    note: 'Release month not documented.',
-  },
-  {
-    id: 'different-people',
-    title: 'Different People',
-    kind: 'Collaboration',
-    year: 2020,
-    sortDate: '2020-01-01',
-    featured: false,
-    credit: 'featuring Allie Gardner',
-    summary:
-      'Described by the artist in a 2026 interview as his first official single and first international collaboration.',
-    verified: false,
-    artwork: 'different-people',
-    links: [
-      { platform: 'Apple Music', url: 'https://music.apple.com/us/artist/teeroy-tyobee/1532919321', verified: true },
-    ],
-    note: 'Debut chronology is disputed — see the Artist page.',
-  },
-];
-
-/** Catalog-wide disclosure, rendered under every catalogue view. */
-export const catalogDisclosure =
-  'Catalogue assembled from indexed platform listings and published press coverage. Collaborations are listed separately from solo releases. Release months marked "year only" are undocumented. Final completeness and credits must be reconciled with the distributor account.';
-
+export const collaborations = [];
+export const catalogDisclosure = 'Catalogue assembled from public Apple Music, Spotify, Audiomack, YouTube and Portal da Música listings. Exact credits, release dates and completeness should be reconciled with the artist or distributor account.';
 export default { soloReleases, collaborations, catalogDisclosure };

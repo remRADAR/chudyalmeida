@@ -9,7 +9,7 @@ function VideoPlayer({ video }) {
     <div className="player">
       <iframe
         src={`https://www.youtube-nocookie.com/embed/${video.videoId}?rel=0&modestbranding=1&playsinline=1`}
-        title={`${video.title} — official Teeroy Tyobee video`}
+        title={`${video.title} — official Chudy Almeida video`}
         loading="lazy"
         allow="autoplay; encrypted-media; picture-in-picture; web-share; compute-pressure"
         referrerPolicy="strict-origin-when-cross-origin"
@@ -21,7 +21,7 @@ function VideoPlayer({ video }) {
 
 export default function Media() {
   const ref = useRevealOnMount();
-  const lead = videos.find((video) => video.id === 'wan-tiv-visualizer') ?? videos[0];
+  const lead = videos.find((video) => video.id === 'matimba-official') ?? videos[0];
 
   return (
     <main ref={ref} id="main">
@@ -101,7 +101,7 @@ export default function Media() {
                 <div className="video-card__copy">
                   <p className="eyebrow eyebrow--plain">{video.kind} · {video.year}</p>
                   <h3>{video.title}</h3>
-                  {video.currentProject && <span className="badge">JOY (IEMBER)</span>}
+                  {video.currentProject && <span className="badge">Unshakable</span>}
                 </div>
               </article>
             ))}

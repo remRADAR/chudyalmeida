@@ -41,7 +41,7 @@ function RadioDock({ queue, active, activeIndex, stop, step }) {
   const frameUrl = `https://www.youtube-nocookie.com/embed/${active.videoId}?autoplay=1&controls=1&rel=0&modestbranding=1`;
 
   return (
-    <aside className="radio-dock" aria-label="Teeroy Tyobee listening player">
+    <aside className="radio-dock" aria-label="Chudy Almeida listening player">
       <div className="radio-dock__info">
         <div className="radio-dock__heading">
           <div className="radio-dock__cover">

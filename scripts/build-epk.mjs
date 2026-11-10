@@ -215,7 +215,7 @@ const browser = await chromium.launch({
 const page = await browser.newPage();
 await page.setContent(html, { waitUntil: 'load' });
 
-const out = resolve(root, 'public/downloads/teeroy-tyobee-epk.pdf');
+const out = resolve(root, 'public/downloads/chudy-almeida-epk.pdf');
 await page.pdf({
   path: out,
   format: 'A4',
@@ -223,7 +223,7 @@ await page.pdf({
   displayHeaderFooter: true,
   headerTemplate: '<span></span>',
   footerTemplate:
-    '<div style=\"width:100%;font-family:Helvetica,Arial,sans-serif;font-size:7pt;color:#8a857d;padding:0 16mm;display:flex;justify-content:space-between;\"><span>Teeroy Tyobee \u2014 Artist Profile &amp; EPK</span><span class=\"pageNumber\"></span></div>',
+    '<div style=\"width:100%;font-family:Helvetica,Arial,sans-serif;font-size:7pt;color:#8a857d;padding:0 16mm;display:flex;justify-content:space-between;\"><span>Chudy Almeida \u2014 Artist Profile &amp; EPK</span><span class=\"pageNumber\"></span></div>',
   margin: { top: '16mm', bottom: '18mm', left: '16mm', right: '16mm' },
 });
 

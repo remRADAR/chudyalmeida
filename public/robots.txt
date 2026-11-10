@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://teeroytyobee.com/sitemap.xml
+Sitemap: https://chudyalmeida.com/sitemap.xml

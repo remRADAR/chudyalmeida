@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "teeroytyobee",
+  "name": "chudyalmeida",
   "pages_build_output_dir": "./dist",
   "compatibility_date": "2026-11-04",
   "ai": {

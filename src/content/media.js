@@ -1,102 +1,14 @@
-/**
- * Media — official video, channel destinations and the supplied portrait.
- *
- * `videos[]` may only contain entries confirmed through the platform itself.
- * YouTube entries carry a `videoId` validated via the oEmbed endpoint
- * (title + channel author confirmed), which is what makes an embed legitimate.
- *
- * The only portrait is documented as user-supplied on another repository branch.
- * Final publication clearance remains outstanding.
- */
+/** Official media confirmed from Chudy Almeida’s public YouTube channel. */
 import { artist } from './artist.js';
 
 export const videos = [
-  {
-    id: 'automatic-visualizer',
-    title: 'AUTOMATIC',
-    subtitle: 'Official visualizer · JOY (IEMBER) · 2026',
-    kind: 'Official visualizer',
-    year: 2026,
-    currentProject: true,
-    provider: 'youtube',
-    videoId: '0IWmlPoe_yw',
-    url: 'https://www.youtube.com/watch?v=0IWmlPoe_yw',
-    confirmedBy: 'Teeroy Tyobee official YouTube channel',
-  },
-  {
-    id: 'grind-video',
-    title: 'GRIND',
-    subtitle: 'Official video · JOY (IEMBER) · 2026',
-    kind: 'Official video',
-    year: 2026,
-    currentProject: true,
-    provider: 'youtube',
-    videoId: 'F1N-enrTH3U',
-    url: 'https://www.youtube.com/watch?v=F1N-enrTH3U',
-    confirmedBy: 'Teeroy Tyobee official YouTube channel',
-  },
-  {
-    id: 'wan-tiv-visualizer',
-    title: 'WAN TIV',
-    subtitle: 'Official visualiser · JOY (IEMBER) · 2026',
-    kind: 'Official visualiser',
-    year: 2026,
-    currentProject: true,
-    provider: 'youtube',
-    videoId: '-IANiFDuIzI',
-    url: 'https://www.youtube.com/watch?v=-IANiFDuIzI',
-    confirmedBy: 'Teeroy Tyobee official YouTube channel',
-  },
-  {
-    id: 'day-with-teeroy',
-    title: 'A Day With Teeroy',
-    subtitle: 'Official artist film · 2026',
-    kind: 'Artist film',
-    year: 2026,
-    provider: 'youtube',
-    videoId: 'Ie9mKNmOApw',
-    url: 'https://www.youtube.com/watch?v=Ie9mKNmOApw',
-    confirmedBy: 'Teeroy Tyobee official YouTube channel',
-  },
-  {
-    id: 'wise-up-video',
-    title: 'Wise Up',
-    subtitle: 'The Official Music Video · 2025',
-    kind: 'Official video',
-    year: 2025,
-    provider: 'youtube',
-    videoId: 'MGyqosp3l7A',
-    url: 'https://www.youtube.com/watch?v=MGyqosp3l7A',
-    confirmedBy: 'Teeroy Tyobee official YouTube channel',
-  },
-  {
-    id: 'one-for-the-road-visualizer',
-    title: 'One for the Road',
-    subtitle: 'Official visualizer · 2024',
-    kind: 'Official visualizer',
-    year: 2024,
-    provider: 'youtube',
-    videoId: '0y-cRCdlUY8',
-    url: 'https://www.youtube.com/watch?v=0y-cRCdlUY8',
-    confirmedBy: 'Teeroy Tyobee official YouTube channel',
-  },
+  { id: 'matimba-official', title: 'Matimba', subtitle: 'Official video · Unshakable · 2026', kind: 'Official video', year: 2026, currentProject: true, provider: 'youtube', videoId: 'tzdEEsPFtIA', url: 'https://www.youtube.com/watch?v=tzdEEsPFtIA', confirmedBy: 'Chudy Almeida official YouTube channel' },
+  { id: 'catch-your-vibe', title: 'Catch Your Vibe', subtitle: 'Official upload · featuring Benzin Bushman', kind: 'Official upload', year: 2022, provider: 'youtube', videoId: 'P16HarTR3bo', url: 'https://www.youtube.com/watch?v=P16HarTR3bo', confirmedBy: 'Chudy Almeida official YouTube channel' },
+  { id: 'if-i-have-you', title: 'If I Have You', subtitle: 'Official video', kind: 'Official video', year: 2020, provider: 'youtube', videoId: 'TFPedU-0fs0', url: 'https://www.youtube.com/watch?v=TFPedU-0fs0', confirmedBy: 'Chudy Almeida official YouTube channel' },
+  { id: 'nakurandza', title: 'Nakurandza', subtitle: 'Official upload', kind: 'Official upload', year: 2019, provider: 'youtube', videoId: 'J8xVcNZlkF4', url: 'https://www.youtube.com/watch?v=J8xVcNZlkF4', confirmedBy: 'Chudy Almeida official YouTube channel' },
 ];
 
 export const channels = artist.profileLinks;
-
-export const photography = [
-  {
-    id: 'artist-portrait',
-    title: 'Artist portrait',
-    caption: 'User-supplied image · final publication clearance pending',
-    src: 'artistPortrait',
-    ratio: '4 / 5',
-    isPlaceholder: false,
-    rightsNote: 'The portrait is documented as user-supplied; final management approval and publication clearance remain outstanding.',
-  },
-];
-
-export const mediaDisclosure =
-  'Videos are listed from the artist’s official YouTube channel, with the current JOY (IEMBER) project shown first and embedded directly on this page. Release covers are sourced from the artist’s Apple Music catalog and stored locally; the supplied IEMBER portrait remains subject to final publication clearance.';
-
+export const photography = [{ id: 'artist-portrait', title: 'Artist portrait', caption: 'Portrait asset pending artist approval', src: 'artistPortrait', ratio: '4 / 5', isPlaceholder: true, rightsNote: 'No portrait is rendered until the artist or management supplies a cleared asset.' }];
+export const mediaDisclosure = 'Videos are listed from Chudy Almeida’s public YouTube channel. Portraits and release artwork remain placeholders until cleared assets are supplied by the artist or management.';
 export default { videos, channels, photography, mediaDisclosure };
