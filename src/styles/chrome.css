@@ -344,15 +344,61 @@ a.ext:hover { color: var(--gold-bright); }
   background: var(--ink);
 }
 
-.foot__top {
+.foot__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.foot__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.4rem 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.foot__toggle:hover,
+.foot__toggle:focus-visible { color: var(--gold); }
+
+.foot__toggle-mark {
+  display: inline-block;
+  width: 1.1em;
+  text-align: center;
+  font-size: 0.9rem;
+  line-height: 1;
+  color: var(--gold);
+}
+
+/* Collapsed by default: the index only takes space once it is opened. */
+.foot__index {
   display: grid;
   gap: 2.25rem;
   grid-template-columns: 1fr;
+  margin-top: 1.75rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--ink-line);
+  animation: foot-index-in 320ms var(--ease-out) both;
+}
+
+.foot__index[hidden] { display: none; }
+
+@keyframes foot-index-in {
+  from { opacity: 0; transform: translate3d(0, -6px, 0); }
+  to { opacity: 1; transform: none; }
 }
 
 @media (min-width: 860px) {
-  .foot__top {
-    grid-template-columns: 1.4fr 1fr 1fr;
+  .foot__index {
+    grid-template-columns: 1fr 1fr;
     gap: 3rem;
   }
 }
@@ -398,6 +444,77 @@ a.ext:hover { color: var(--gold-bright); }
   letter-spacing: 0.06em;
   color: var(--bone-faint);
   max-width: 62ch;
+}
+
+/* ------------------------------------------- floating back-to-top -- */
+
+/* Sits off to the side, clear of the footer's own content, and only appears
+   while the end of the site is on screen. */
+.to-top {
+  position: fixed;
+  right: clamp(1rem, 3vw, 2.25rem);
+  bottom: clamp(1rem, 3vw, 2.25rem);
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--ink-line-strong);
+  background: rgba(8, 8, 10, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--bone-dim);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 10px, 0);
+  pointer-events: none;
+  transition: opacity 280ms var(--ease-out), transform 280ms var(--ease-out),
+    visibility 0s linear 280ms, color 280ms var(--ease-out),
+    border-color 280ms var(--ease-out);
+}
+
+.to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+.to-top:hover,
+.to-top:focus-visible {
+  color: var(--bone);
+  border-color: var(--gold-bright);
+}
+
+.to-top__arrow {
+  display: inline-block;
+  font-size: 0.85rem;
+  line-height: 1;
+  color: var(--gold);
+  transition: transform 320ms var(--ease-spring);
+}
+
+.to-top:hover .to-top__arrow,
+.to-top:focus-visible .to-top__arrow { transform: translateY(-3px); }
+
+@media (max-width: 520px) {
+  .to-top__label { display: none; }
+  .to-top { padding: 0.6rem 0.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .to-top,
+  .to-top.is-visible { transition: none; transform: none; }
+  .to-top__arrow { transition: none; }
+  .to-top:hover .to-top__arrow,
+  .to-top:focus-visible .to-top__arrow { transform: none; }
+  .foot__index { animation: none; }
 }
 
 /* ------------------------------------------------------ reduced motion -- */
