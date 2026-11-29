@@ -22,14 +22,23 @@ function Waveform() {
   return <span className="chudy-waveform" aria-hidden="true">{Array.from({ length: 26 }, (_, index) => <i key={index} style={{ '--bar': `${28 + ((index * 19) % 62)}%` }} />)}</span>;
 }
 
-function VoiceNote({ playing, onToggle }) {
+function VoiceNote() {
+  // There is no cleared audio introduction for Chudy Almeida, so this is a real
+  // link to the artist's official channel rather than a play button that would
+  // toggle a state and play nothing. It says exactly what it does.
   return (
-    <button className={`chudy-voice${playing ? ' is-playing' : ''}`} type="button" onClick={onToggle} aria-pressed={playing}>
+    <a
+      className="chudy-voice"
+      href={artist.links.youtube}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Hear Chudy Almeida on her official YouTube channel (opens in a new tab)"
+    >
       <span className="chudy-voice__mic"><MicIcon /></span>
       <span className="chudy-voice__wave"><Waveform /></span>
-      <span className="chudy-voice__label">{playing ? 'Playing introduction' : 'Hear Chudy introduce herself'}</span>
-      <span className="chudy-voice__status">{playing ? 'Pause' : 'Play'}</span>
-    </button>
+      <span className="chudy-voice__label">Hear Chudy on her official channel</span>
+      <span className="chudy-voice__status">YouTube</span>
+    </a>
   );
 }
 
@@ -40,7 +49,6 @@ function PlatformRail() {
     { id: 'youtube', kind: 'youtube', label: 'YouTube', url: artist.links.youtube },
     { id: 'play', kind: 'play', label: 'Play official video', url: leadVideo.url },
     { id: 'audiomack', kind: 'audiomack', label: 'Audiomack', url: artist.links.audiomack },
-    { id: 'amazon', kind: 'amazon', label: 'Amazon Music', url: artist.links.appleMusic },
   ];
   return (
     <nav className="chudy-platforms" aria-label="Chudy Almeida music and video platforms">
@@ -54,17 +62,26 @@ function PlatformRail() {
 }
 
 function SpotifyPlayer() {
-  const [playing, setPlaying] = useState(false);
+  // No licensed audio preview is available, so this panel does not pretend to
+  // be a transport. The artwork plate is a real link to the release on Spotify,
+  // and every track row opens the official destination.
+  const spotifyUrl = spotifyRelease?.links?.find((link) => link.platform === 'Spotify')?.url ?? artist.links.spotify;
   return (
     <section className="chudy-spotify" aria-labelledby="spotify-heading">
       <div className="chudy-spotify__bar">
-        <button type="button" className="chudy-spotify__control" onClick={() => setPlaying((value) => !value)} aria-label={playing ? 'Pause featured release preview' : 'Play featured release preview'}>
+        <a
+          className="chudy-spotify__control"
+          href={spotifyUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Open ${spotifyRelease?.title ?? 'the release'} on Spotify (opens in a new tab)`}
+        >
           <span className="chudy-spotify__heart" aria-hidden="true">♡</span>
           <span className="chudy-spotify__skip" aria-hidden="true">|◀</span>
           <span className="chudy-spotify__mainplay"><PlayIcon /></span>
           <span className="chudy-spotify__skip" aria-hidden="true">▶|</span>
           <span className="chudy-spotify__plus" aria-hidden="true">⊕</span>
-        </button>
+        </a>
       </div>
       <div className="chudy-spotify__heading">
         <div><span className="chudy-spotify__eyebrow">Listen on Spotify</span><h2 id="spotify-heading">{spotifyRelease?.title ?? 'Unshakable'}</h2></div>
@@ -79,7 +96,7 @@ function SpotifyPlayer() {
           </li>
         ))}
       </ol>
-      <p className="chudy-spotify__note">{playing ? 'Preview control selected — open Spotify to listen to the full release.' : 'Tap the green player or any song to continue on Spotify.'}</p>
+      <p className="chudy-spotify__note">Tap the player or any song to listen to the full release on Spotify.</p>
     </section>
   );
 }
@@ -104,13 +121,12 @@ function YouTubeCard() {
 }
 
 export default function Home() {
-  const [voicePlaying, setVoicePlaying] = useState(false);
   return (
     <main id="main" className="chudy-home">
       <section className="chudy-hero" aria-labelledby="chudy-hero-title">
-        <div className="chudy-hero__portrait"><img src="/media/chudy-hero-reference.jpg" alt="Chudy Almeida smiling in a black outfit" width="1170" height="605" /><div className="chudy-hero__shade" /></div>
+        <div className="chudy-hero__portrait" data-pending="true"><img src={art.heroWide.src} alt={art.heroWide.alt} width="1200" height="1200" fetchPriority="high" /><div className="chudy-hero__shade" /></div>
         <h1 id="chudy-hero-title">Chudy Almeida</h1>
-        <VoiceNote playing={voicePlaying} onToggle={() => setVoicePlaying((value) => !value)} />
+        <VoiceNote />
         <PlatformRail />
       </section>
       <section className="chudy-intro" aria-label="About Chudy Almeida">

@@ -65,7 +65,7 @@ export function Header() {
 
           <div className="hdr__aside">
             <Link className="hdr__latest" to={`/catalog/${latest.id}`} aria-label={`Latest release: ${latest.title}`}>
-              <span className="hdr__latest-mark" aria-hidden="true">TT</span>
+              <span className="hdr__latest-mark" aria-hidden="true">{artist.monogram}</span>
               <span className="hdr__latest-copy"><small>Latest release</small><b>{latest.title}</b></span>
             </Link>
             <button

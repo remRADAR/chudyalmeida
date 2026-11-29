@@ -1,6 +1,7 @@
 import { press, pressNote } from '../content/press.js';
 import { useRevealOnMount } from '../components/Img.jsx';
 import { ExtLink, Verified } from '../components/ReleaseRow.jsx';
+import { ReleaseArtwork } from '../components/ReleaseArtwork.jsx';
 
 export default function Press() {
   const ref = useRevealOnMount();
@@ -50,7 +51,7 @@ export default function Press() {
                 </div>
 
                 <div className="press-item__image" aria-hidden="true">
-                  <img src={item.image ?? '/media/covers/iember.jpg'} alt="" loading="lazy" width="640" height="640" />
+                  <ReleaseArtwork release={{ title: item.outlet, kind: item.kind, year: item.published?.slice(0, 4) }} compact />
                 </div>
 
                 <div>

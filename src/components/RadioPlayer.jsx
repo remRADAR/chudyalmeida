@@ -45,7 +45,7 @@ function RadioDock({ queue, active, activeIndex, stop, step }) {
       <div className="radio-dock__info">
         <div className="radio-dock__heading">
           <div className="radio-dock__cover">
-            <ReleaseArtwork release={{ title: active.title, kind: 'Official video', artwork: 'wise-up' }} compact />
+            <ReleaseArtwork release={{ title: active.title, kind: 'Official video' }} compact />
           </div>
           <div>
             <p className="eyebrow eyebrow--plain">Verified listening · {String(position).padStart(2, '0')} / {String(queue.length).padStart(2, '0')}</p>
