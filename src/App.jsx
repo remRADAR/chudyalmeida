@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Routes, Route, useLocation, Link } from 'react-router-dom';
-import { Header, Footer } from './components/Layout.jsx';
+import { Header, Footer, BackToTop } from './components/Layout.jsx';
 import { ScrollRail } from './components/Motion.jsx';
 import { refreshScroll } from './lib/scrollBus.js';
 import Home from './pages/Home.jsx';
@@ -41,10 +41,10 @@ function ScrollManager() {
 function NotFound() {
   return (
     <main id="main" className="wrap page-head" style={{ minHeight: '60vh' }}>
-      <p className="eyebrow">Error 404 — Not found</p>
+      <p className="eyebrow">Error 404 \u2014 Not found</p>
       <h1 className="page-head__title">Nothing here<span className="serif-italic">.</span></h1>
       <p className="lede" style={{ marginTop: '1.25rem' }}>
-        That page is not part of {artist.displayName}’s portfolio.
+        That page is not part of {artist.displayName}\u2019s portfolio.
       </p>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', marginTop: '1.75rem', alignItems: 'center' }}>
         <Link className="btn" to="/">Back to home</Link>
@@ -76,6 +76,7 @@ export default function App() {
         </Routes>
       </div>
       <Footer />
+      <BackToTop />
     </div>
   );
 }
