@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { catalogDisclosure } from '../content/releases.js';
 import { catalogStats, sortedSolo, sortedCollaborations } from '../lib/catalog.js';
 import { useRevealOnMount } from '../components/Img.jsx';
+import { PageTitle } from '../components/MotionKit.jsx';
 import { ReleaseRow, Verified } from '../components/ReleaseRow.jsx';
 
 const FILTERS = [
@@ -31,9 +32,7 @@ export default function Catalog() {
       <div className="wrap page-head">
         <p className="eyebrow" data-reveal>Body of work</p>
         <div className="page-head__row">
-          <h1 className="page-head__title" data-reveal data-reveal-delay="1">
-            Catalogue<span className="serif-italic">.</span>
-          </h1>
+          <PageTitle accent=".">Catalogue</PageTitle>
           <div className="page-head__stats" data-reveal data-reveal-delay="2">
             <div>
               <p className="stat__n">{catalogStats.solo}</p>

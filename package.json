@@ -11,6 +11,7 @@
     "test": "node --test tests/*.test.mjs",
     "check": "npm run test && npm run build",
     "check:responsive": "node scripts/responsive-check.mjs",
+    "check:motion": "node scripts/motion-check.mjs",
     "epk": "node scripts/build-epk.mjs"
   },
   "dependencies": {

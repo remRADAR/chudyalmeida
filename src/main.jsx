@@ -9,6 +9,9 @@ import './styles/chrome.css';
 import './styles/sections.css';
 import './styles/marquee.css';
 import './styles/motion.css';
+// Lumora motion layer — additive, loaded after motion.css so it can extend the
+// vocabulary without overriding the reveal/parallax/pin primitives.
+import './styles/motion-lumora.css';
 import './styles/animation.css';
 import './styles/reconstruction.css';
 import './styles/modern-pass.css';

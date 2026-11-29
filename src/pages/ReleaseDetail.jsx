@@ -4,6 +4,7 @@ import { allReleases } from '../lib/catalog.js';
 import { PlayableReleaseArtwork } from '../components/PlayableReleaseArtwork.jsx';
 import { videos } from '../content/media.js';
 import { ExtLink, Verified } from '../components/ReleaseRow.jsx';
+import { PageTitle } from '../components/MotionKit.jsx';
 import { useRevealOnMount } from '../components/Img.jsx';
 
 export default function ReleaseDetail() {
@@ -16,7 +17,7 @@ export default function ReleaseDetail() {
     return (
       <main id="main" className="wrap page-head release-missing">
         <p className="eyebrow">Catalogue / Not found</p>
-        <h1 className="page-head__title">No release here<span className="serif-italic">.</span></h1>
+        <PageTitle>No release here</PageTitle>
         <p className="lede" style={{ marginTop: '1.5rem' }}>That entry is not in the current artist catalogue.</p>
         <Link className="btn" to="/catalog" style={{ marginTop: '1.5rem' }}>Return to catalogue</Link>
       </main>
@@ -27,7 +28,7 @@ export default function ReleaseDetail() {
     <main ref={ref} id="main">
       <div className="wrap page-head">
         <p className="eyebrow" data-reveal>Catalogue / Release detail</p>
-        <h1 className="page-head__title" data-reveal data-reveal-delay="1">{release.title}<span className="serif-italic">.</span></h1>
+        <PageTitle accent=".">{release.title}</PageTitle>
         <p className="lede" style={{ marginTop: '1.2rem' }} data-reveal>
           {artist.displayName} · {release.kind} · {release.year}
         </p>

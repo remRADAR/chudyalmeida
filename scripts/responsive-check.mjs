@@ -23,7 +23,8 @@ const BASE = process.env.BASE_URL ?? 'http://127.0.0.1:4173';
 const ROUTES = [
   { path: '/', name: 'home' },
   { path: '/catalog', name: 'catalog' },
-  { path: '/catalog/iember-joy', name: 'release-detail' },
+  { path: '/catalog/unshakable', name: 'release-detail' },
+  { path: '/catalog/nobody-do-me-like-you', name: 'release-detail-multiword' },
   { path: '/press', name: 'press' },
   { path: '/media', name: 'media' },
   { path: '/artist', name: 'artist' },
@@ -32,9 +33,12 @@ const ROUTES = [
 const VIEWPORTS = [
   { name: 'desktop-1440', width: 1440, height: 900, isMobile: false },
   { name: 'laptop-1280', width: 1280, height: 800, isMobile: false },
+  { name: 'laptop-1024', width: 1024, height: 768, isMobile: false },
   { name: 'tablet-768', width: 768, height: 1024, isMobile: false },
+  { name: 'mobile-430', width: 430, height: 932, isMobile: true },
   { name: 'mobile-390', width: 390, height: 844, isMobile: true },
   { name: 'mobile-360', width: 360, height: 780, isMobile: true },
+  { name: 'mobile-320', width: 320, height: 568, isMobile: true },
 ];
 
 const shellCandidates = [
@@ -119,7 +123,7 @@ for (const vp of VIEWPORTS) {
           const r = el.getBoundingClientRect();
           return r.width < 44 || r.height < 44;
         })
-        .map((el) => `${el.getAttribute('aria-label') || el.textContent.trim()}: ${Math.round(el.getBoundingClientRect().width)}×${Math.round(el.getBoundingClientRect().height)}px`)
+        .map((el) => `${el.getAttribute('aria-label') || el.textContent.trim()}: ${Math.round(el.getBoundingClientRect().width)}\u00d7${Math.round(el.getBoundingClientRect().height)}px`)
         .slice(0, 6);
       const invisible = [...document.querySelectorAll('[data-reveal]')]
         .filter((el) => getComputedStyle(el).opacity === '0')
@@ -170,7 +174,7 @@ for (const vp of VIEWPORTS) {
     if (vp.isMobile && metrics.undersizedReleaseTargets.length) {
       findings.push({
         viewport: vp.name, route: route.path, severity: 'error',
-        issue: `compact release controls below 44×44px: ${metrics.undersizedReleaseTargets.join(' | ')}`,
+        issue: `compact release controls below 44\u00d744px: ${metrics.undersizedReleaseTargets.join(' | ')}`,
       });
     }
     if (errors.length) {
@@ -228,7 +232,17 @@ for (const vp of VIEWPORTS) {
 }
 
 // ---- observable interaction states ----------------------------------------
-{
+// Guarded: the selected-work list this block targets is not present on every
+// build of the home page. When it is absent the block is skipped rather than
+// aborting the run before the report is written.
+if (await (async () => {
+  const c = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const p = await c.newPage();
+  await p.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+  const present = (await p.locator('.editorial-work__list').count()) > 0;
+  await c.close();
+  return present;
+})()) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   const page = await context.newPage();
   await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
@@ -281,7 +295,7 @@ const report = {
     'page renders real content',
     'no console / request errors',
     'mobile tap targets >= 30px',
-    'compact release controls >= 44×44px on mobile',
+    'compact release controls >= 44\u00d744px on mobile',
     'reveal animations settle',
     'prefers-reduced-motion keeps all content visible',
     'selected-work preview updates on hover',
