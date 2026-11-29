@@ -119,21 +119,29 @@ export function Header() {
 }
 
 export function Footer() {
+  // The footer index is a disclosure: collapsed by default, opened only on
+  // request. Nothing inside it is reachable by keyboard or screen readers
+  // while it is closed.
+  const [indexOpen, setIndexOpen] = useState(false);
+
   return (
     <footer className="foot">
       <div className="wrap">
-        <p className="foot__poster-name" aria-hidden="true">{artist.displayName}</p>
-        <div className="foot__top">
-          <div>
-            <p className="foot__name">{artist.displayName}</p>
-            <p className="eyebrow eyebrow--plain" style={{ marginTop: '0.9rem' }}>
-              {artist.genreLine}
-            </p>
-            <p className="body" style={{ marginTop: '0.9rem', maxWidth: '34ch' }}>
-              {artist.originLine}. Releasing independently through {artist.label}.
-            </p>
-          </div>
+        <div className="foot__bar">
+          <p className="foot__name">{artist.displayName}</p>
+          <button
+            type="button"
+            className="foot__toggle"
+            aria-expanded={indexOpen}
+            aria-controls="footer-index"
+            onClick={() => setIndexOpen((v) => !v)}
+          >
+            <span>{indexOpen ? 'Close' : 'Menu'}</span>
+            <span className="foot__toggle-mark" aria-hidden="true">{indexOpen ? '−' : '+'}</span>
+          </button>
+        </div>
 
+        <div className="foot__index" id="footer-index" hidden={!indexOpen}>
           <nav className="foot__nav" aria-label="Sections">
             {nav.map((item) => (
               <Link key={item.to} to={item.to}>{item.label}</Link>
@@ -150,20 +158,62 @@ export function Footer() {
         </div>
 
         <div className="foot__bottom">
-          <p>
-            © {new Date().getFullYear()} {artist.displayName}. All rights reserved. External
-            destinations open in a new tab.
-          </p>
-          <p>{site.artDirectionNote}</p>
-          <button
-            type="button"
-            className="foot__top-btn"
-            onClick={() => window.scrollTo({ top: 0 })}
-          >
-            Back to top <span aria-hidden="true">↑</span>
-          </button>
+          <p>© {new Date().getFullYear()} {artist.displayName}</p>
         </div>
       </div>
     </footer>
+  );
+}
+
+/**
+ * Floating back-to-top control. It lives outside the footer and only shows
+ * while the end of the site (the footer) is on screen, so it never competes
+ * with the content the reader is actually looking at.
+ */
+export function BackToTop() {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const end = document.querySelector('.foot');
+    if (!end) return undefined;
+
+    if (typeof IntersectionObserver === 'undefined') {
+      const onScroll = () => {
+        const rect = end.getBoundingClientRect();
+        setVisible(rect.top < window.innerHeight && rect.bottom > 0);
+      };
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      return () => {
+        window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('resize', onScroll);
+      };
+    }
+
+    const io = new IntersectionObserver(
+      ([entry]) => setVisible(entry.isIntersecting),
+      { threshold: 0, rootMargin: '0px 0px -8% 0px' },
+    );
+    io.observe(end);
+    return () => io.disconnect();
+  }, []);
+
+  const toTop = () => {
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  };
+
+  return (
+    <button
+      type="button"
+      className={`to-top${visible ? ' is-visible' : ''}`}
+      aria-hidden={!visible}
+      tabIndex={visible ? 0 : -1}
+      onClick={toTop}
+    >
+      <span className="to-top__label">Back to top</span>
+      <span className="to-top__arrow" aria-hidden="true">↑</span>
+    </button>
   );
 }
