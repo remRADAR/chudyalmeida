@@ -263,10 +263,15 @@
 }
 
 .lum-title .lum-lines__mask {
-  /* The poster face is set at line-height .84; the mask needs a little room so
-     the cap-height and the italic period are not clipped. */
-  padding-block: 0.1em;
-  margin-block: -0.1em;
+  /* The poster face is set at line-height .84, so the line box is shorter than
+     the glyphs: measured in Chromium the ink overflows it by up to 0.133em
+     above and 0.125em below. 0.1em was not enough and shaved the descender on
+     "Chudy Almeida" (the only page title with a descender) at 5 of 7 widths.
+     0.14em clears the worst case with margin. The negative margin is equal and
+     opposite, so the mask's flow box and the title's position are unchanged —
+     only the clip box grows. */
+  padding-block: 0.14em;
+  margin-block: -0.14em;
 }
 
 .lum-title .lum-lines__line {

@@ -41,6 +41,9 @@ for (const [path, expected] of [
   ['/catalog', 'Catalogue'],
   ['/artist', 'Chudy Almeida'],
   ['/press', 'Press'],
+  ['/media', 'Media'],
+  ['/catalog/unshakable', 'Unshakable'],
+  ['/catalog/nobody-do-me-like-you', 'Nobody Do Me Like You'],
 ]) {
   const { ctx, page, errors } = await open(path);
 

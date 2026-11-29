@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { videos, channels, photography, mediaDisclosure } from '../content/media.js';
 import { useRevealOnMount } from '../components/Img.jsx';
+import { PageTitle } from '../components/MotionKit.jsx';
 import { ExternalIcon, PlayIcon } from '../components/Icons.jsx';
 import { art } from '../lib/artwork.js';
 
@@ -61,9 +62,7 @@ export default function Media() {
       <div className="wrap page-head">
         <p className="eyebrow" data-reveal>Visual world</p>
         <div className="page-head__row">
-          <h1 className="page-head__title" data-reveal data-reveal-delay="1">
-            Media<span className="serif-italic">.</span>
-          </h1>
+          <PageTitle accent=".">Media</PageTitle>
           <div className="page-head__stats" data-reveal data-reveal-delay="2">
             <div>
               <p className="stat__n">{videos.length}</p>
