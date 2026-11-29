@@ -401,6 +401,12 @@
   transition: background-color 420ms var(--ease-out), padding-inline 420ms var(--ease-out);
 }
 
+/* A spring-driven row writes --spring every frame; a CSS transition on the same
+   properties would fight it, so it is removed for those rows. */
+.rel[data-spring] {
+  transition: none;
+}
+
 .rel::before {
   content: '';
   position: absolute;
@@ -417,8 +423,10 @@
 .rel:hover::before,
 .rel:focus-within::before { transform: scaleY(1); }
 
-.rel:hover,
-.rel:focus-within {
+/* Rows that opt into the spring vocabulary (data-spring) drive their own fill
+   from --spring, so the CSS-transition version is scoped away from them. */
+.rel:not([data-spring]):hover,
+.rel:not([data-spring]):focus-within {
   background: rgba(255, 255, 255, 0.028);
   padding-inline: 1rem;
 }
@@ -454,7 +462,7 @@
   transition: transform 520ms var(--ease-out), background-color 420ms var(--ease-out);
 }
 
-.press-item:hover {
+.press-item:not([data-spring]):hover {
   transform: translate3d(0, -4px, 0);
   background: rgba(255, 255, 255, 0.022);
 }

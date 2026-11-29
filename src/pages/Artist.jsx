@@ -2,6 +2,7 @@ import { artist, career, openQuestions } from '../content/artist.js';
 import { sources } from '../content/sources.js';
 import { catalogStats } from '../lib/catalog.js';
 import { useRevealOnMount } from '../components/Img.jsx';
+import { PageTitle } from '../components/MotionKit.jsx';
 import { Verified } from '../components/ReleaseRow.jsx';
 import { ChevronIcon, DownloadIcon, ExternalIcon } from '../components/Icons.jsx';
 import { art } from '../lib/artwork.js';
@@ -16,9 +17,7 @@ export default function Artist() {
       <div className="wrap page-head">
         <p className="eyebrow" data-reveal>Artist profile &amp; press kit</p>
         <div className="page-head__row">
-          <h1 className="page-head__title" data-reveal data-reveal-delay="1">
-            {artist.displayName}
-          </h1>
+          <PageTitle>{artist.displayName}</PageTitle>
           <div className="page-head__stats" data-reveal data-reveal-delay="2">
             <div>
               <p className="stat__n">{catalogStats.total}</p>

@@ -1,7 +1,65 @@
 import { press, pressNote } from '../content/press.js';
 import { useRevealOnMount } from '../components/Img.jsx';
+import { PageTitle } from '../components/MotionKit.jsx';
 import { ExtLink, Verified } from '../components/ReleaseRow.jsx';
 import { ReleaseArtwork } from '../components/ReleaseArtwork.jsx';
+import { useSpringHover } from '../motion/hooks.js';
+import { SPRINGS } from '../motion/spec.js';
+
+/**
+ * A press item. The card's lift is driven by the prompt's card spring (260/22)
+ * instead of a fixed 520ms transition; the -4px end state is the site's own.
+ */
+function PressItem({ item, delay }) {
+  const { ref } = useSpringHover(SPRINGS.portfolioCard);
+
+  return (
+    <article
+      className="press-item"
+      ref={ref}
+      data-spring="press"
+      data-reveal
+      data-reveal-delay={delay}
+    >
+      <div className="press-item__meta">
+        <p className="press-item__outlet">{item.outlet}</p>
+        <p className="press-item__date">{item.dateLabel}</p>
+        <p className="micro">{item.kind}</p>
+      </div>
+
+      <div className="press-item__image" aria-hidden="true">
+        <ReleaseArtwork release={{ title: item.outlet, kind: item.kind, year: item.published?.slice(0, 4) }} compact />
+      </div>
+
+      <div>
+        <h3 className="press-item__title">{item.title}</h3>
+        <p className="press-item__summary">{item.summary}</p>
+        {item.verificationNote && (
+          <p className="press-item__note">{item.verificationNote}</p>
+        )}
+      </div>
+
+      <div className="press-item__tail">
+        {item.url ? (
+          <>
+            <ExtLink
+              href={item.url}
+              label={`${item.title} — ${item.outlet}`}
+              className="btn btn--ghost btn--sm"
+            >
+              Read
+            </ExtLink>
+            <Verified verified={item.verified}>
+              {item.verified ? 'Verified' : 'Awaiting check'}
+            </Verified>
+          </>
+        ) : (
+          <span className="badge">Archive only</span>
+        )}
+      </div>
+    </article>
+  );
+}
 
 export default function Press() {
   const ref = useRevealOnMount();
@@ -13,9 +71,7 @@ export default function Press() {
       <div className="wrap page-head">
         <p className="eyebrow" data-reveal>Editorial</p>
         <div className="page-head__row">
-          <h1 className="page-head__title" data-reveal data-reveal-delay="1">
-            Press<span className="serif-italic">.</span>
-          </h1>
+          <PageTitle accent=".">Press</PageTitle>
           <div className="page-head__stats" data-reveal data-reveal-delay="2">
             <div>
               <p className="stat__n">{press.length}</p>
@@ -43,44 +99,7 @@ export default function Press() {
 
           <div className="press-list">
             {press.map((item, i) => (
-              <article className="press-item" key={item.id} data-reveal data-reveal-delay={String(i % 3)}>
-                <div className="press-item__meta">
-                  <p className="press-item__outlet">{item.outlet}</p>
-                  <p className="press-item__date">{item.dateLabel}</p>
-                  <p className="micro">{item.kind}</p>
-                </div>
-
-                <div className="press-item__image" aria-hidden="true">
-                  <ReleaseArtwork release={{ title: item.outlet, kind: item.kind, year: item.published?.slice(0, 4) }} compact />
-                </div>
-
-                <div>
-                  <h3 className="press-item__title">{item.title}</h3>
-                  <p className="press-item__summary">{item.summary}</p>
-                  {item.verificationNote && (
-                    <p className="press-item__note">{item.verificationNote}</p>
-                  )}
-                </div>
-
-                <div className="press-item__tail">
-                  {item.url ? (
-                    <>
-                      <ExtLink
-                        href={item.url}
-                        label={`${item.title} — ${item.outlet}`}
-                        className="btn btn--ghost btn--sm"
-                      >
-                        Read
-                      </ExtLink>
-                      <Verified verified={item.verified}>
-                        {item.verified ? 'Verified' : 'Awaiting check'}
-                      </Verified>
-                    </>
-                  ) : (
-                    <span className="badge">Archive only</span>
-                  )}
-                </div>
-              </article>
+              <PressItem key={item.id} item={item} delay={String(i % 3)} />
             ))}
           </div>
 
