@@ -165,6 +165,62 @@ test('uncleared portrait is explicitly labeled as placeholder photography', () =
   assert.match(photography[0].rightsNote, /cleared asset/i);
 });
 
+test('no release references a cover file that does not exist', () => {
+  // The catalogue previously pointed at /media/covers/*.jpg files that were
+  // never committed, so every release row rendered a broken image. Covers are
+  // now a designed pending plate until a cleared asset is registered.
+  for (const release of allReleases) {
+    assert.equal(release.artwork, undefined, `${release.id} must not name a cover file directly`);
+  }
+  const coversDir = new URL('../public/media/covers/', import.meta.url);
+  assert.ok(!fs.existsSync(coversDir), 'no /media/covers directory should be referenced');
+});
+
+test('no asset from another artist is shipped in public/media', () => {
+  // Every image that used to sit in public/media was byte-identical to the
+  // Teeroy Tyobee project's assets. Shipping another artist's photography as
+  // Chudy Almeida is a content-integrity failure, so only the abstract
+  // placeholder may remain until cleared assets are supplied.
+  const mediaDir = new URL('../public/media/', import.meta.url);
+  const files = fs.readdirSync(mediaDir).filter((f) => !f.startsWith('.'));
+  assert.deepEqual(files, ['placeholder-art.svg'], 'public/media must contain only the placeholder');
+});
+
+test('every image path referenced by content exists on disk', () => {
+  const publicDir = new URL('../public/', import.meta.url);
+  const referenced = photography.map((p) => p.src).filter((src) => typeof src === 'string' && src.startsWith('/'));
+  for (const src of referenced) {
+    assert.ok(fs.existsSync(new URL(src.replace(/^\//, ''), publicDir)), `${src} is referenced but missing`);
+  }
+});
+
+test('the sitemap lists each URL exactly once', () => {
+  const xml = fs.readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
+  const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.ok(locs.length > 0, 'the sitemap must list URLs');
+  assert.equal(new Set(locs).size, locs.length, 'the sitemap must not contain duplicate URLs');
+});
+
+test('the favicon carries the artist monogram, not a previous project\u2019s', () => {
+  const svg = fs.readFileSync(new URL('../public/favicon.svg', import.meta.url), 'utf8');
+  assert.match(svg, /CA/, 'the favicon must show the Chudy Almeida monogram');
+  assert.ok(!/>TT</.test(svg), 'the favicon must not still show the previous project monogram');
+});
+
+test('no interactive control is a no-op transport', () => {
+  // A play/pause button that toggles state but plays nothing is a broken
+  // promise. The homepage voice note and Spotify panel must be real links.
+  const home = fs.readFileSync(new URL('../src/pages/Home.jsx', import.meta.url), 'utf8');
+  assert.ok(!/setVoicePlaying/.test(home), 'the voice note must not be a state-only toggle');
+  assert.ok(!/setPlaying/.test(home), 'the Spotify panel must not be a state-only toggle');
+  assert.match(home, /chudy-voice[\s\S]{0,400}href=/, 'the voice note must be a real link');
+});
+
+test('the media archive does not mount every player eagerly', () => {
+  const media = fs.readFileSync(new URL('../src/pages/Media.jsx', import.meta.url), 'utf8');
+  assert.match(media, /player--facade/, 'archive players must render a click-to-load facade');
+});
+
 test('the featured release exists and comes from the solo set', () => {
   const featured = featuredRelease();
   assert.ok(featured, 'a featured release is required');
