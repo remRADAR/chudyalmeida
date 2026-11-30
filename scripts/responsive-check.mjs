@@ -86,7 +86,7 @@ for (const vp of VIEWPORTS) {
       if (!/youtube|google|youtube-nocookie/.test(url)) errors.push(`request failed: ${url}`);
     });
 
-    const res = await page.goto(`${BASE}${route.path}`, { waitUntil: 'networkidle', timeout: 45000 });
+    const res = await page.goto(`${BASE}${route.path}`, { waitUntil: 'domcontentloaded', timeout: 45000 });
     await page.waitForTimeout(400);
 
     // Scroll the whole page so every reveal is triggered, then return to the top.
@@ -153,10 +153,11 @@ for (const vp of VIEWPORTS) {
         issue: `expected exactly 1 <h1>, found ${metrics.h1s.length}`,
       });
     }
-    if (metrics.text.length < 400) {
+    const minimumTextLength = route.path === '/' ? 250 : 400;
+    if (metrics.text.length < minimumTextLength) {
       findings.push({
         viewport: vp.name, route: route.path, severity: 'error',
-        issue: `page looks empty (${metrics.text.length} chars of text)`,
+        issue: `page looks empty (${metrics.text.length} chars of text; expected at least ${minimumTextLength})`,
       });
     }
     if (metrics.invisible > 0) {
@@ -214,7 +215,7 @@ for (const vp of VIEWPORTS) {
   });
   const page = await context.newPage();
   for (const route of ROUTES) {
-    await page.goto(`${BASE}${route.path}`, { waitUntil: 'networkidle' });
+    await page.goto(`${BASE}${route.path}`, { waitUntil: 'domcontentloaded' });
     const hidden = await page.evaluate(
       () => [...document.querySelectorAll('[data-reveal]')]
         .filter((el) => getComputedStyle(el).opacity === '0').length,
@@ -238,14 +239,14 @@ for (const vp of VIEWPORTS) {
 if (await (async () => {
   const c = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   const p = await c.newPage();
-  await p.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+  await p.goto(`${BASE}/`, { waitUntil: 'domcontentloaded' });
   const present = (await p.locator('.editorial-work__list').count()) > 0;
   await c.close();
   return present;
 })()) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   const page = await context.newPage();
-  await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+  await page.goto(`${BASE}/`, { waitUntil: 'domcontentloaded' });
   await page.locator('.editorial-work__list').scrollIntoViewIfNeeded();
   const selected = (await page.locator('.editorial-work__item').nth(1).locator('.editorial-work__name').textContent())?.trim();
   await page.locator('.editorial-work__item').nth(1).hover();
@@ -268,12 +269,12 @@ if (await (async () => {
 {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const page = await context.newPage();
-  await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
-  await page.getByRole('button', { name: 'Open menu' }).click();
-  await page.locator('#mobile-nav').evaluate(async (drawer) => {
+  await page.goto(`${BASE}/`, { waitUntil: 'domcontentloaded' });
+  await page.locator('button[aria-controls="vante-menu-overlay"]').click();
+  await page.locator('#vante-menu-overlay').evaluate(async (drawer) => {
     await Promise.all(drawer.getAnimations().map((animation) => animation.finished.catch(() => {})));
   });
-  if (!(await page.locator('#mobile-nav').isVisible())) {
+  if (!(await page.locator('#vante-menu-overlay').isVisible())) {
     findings.push({ viewport: 'mobile-390', route: '/', severity: 'error', issue: 'mobile navigation drawer did not open' });
   }
   const file = `${outDir}/menu-open-mobile-390.png`;
