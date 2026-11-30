@@ -124,7 +124,7 @@ export default function Home() {
   return (
     <main id="main" className="chudy-home">
       <section className="chudy-hero" aria-labelledby="chudy-hero-title">
-        <div className="chudy-hero__portrait" data-pending="true"><img src={art.heroWide.src} alt={art.heroWide.alt} width="1200" height="1200" fetchPriority="high" /><div className="chudy-hero__shade" /></div>
+        <div className="chudy-hero__portrait" data-pending="true"><img src={art.heroWide.src} alt={art.heroWide.alt} width="1200" height="1200" fetchpriority="high" /><div className="chudy-hero__shade" /></div>
         <h1 id="chudy-hero-title">Chudy Almeida</h1>
         <VoiceNote />
         <PlatformRail />
