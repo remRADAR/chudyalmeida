@@ -239,6 +239,14 @@ test('catalog stats agree with the source arrays', () => {
   assert.equal(catalogStats.total, soloReleases.length + collaborations.length);
 });
 
+test('press images, when resolved, are local /press/ assets', () => {
+  for (const item of press) {
+    if (item.image) {
+      assert.match(item.image, /^\/press\/[a-z0-9-]+\.(jpg|jpeg|png|webp|gif)$/, `${item.id} image must be a local /press/ asset`);
+    }
+  }
+});
+
 test('preview route manifest declares every application page route', () => {
   const manifest = JSON.parse(fs.readFileSync(new URL('../public/manus-routes.json', import.meta.url), 'utf8'));
   assert.ok(Array.isArray(manifest.routes));

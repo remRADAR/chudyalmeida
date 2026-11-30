@@ -31,7 +31,19 @@ function PressItem({ item, delay }) {
       </div>
 
       <div className="press-item__image" aria-hidden="true">
-        <ReleaseArtwork release={{ title: item.outlet, kind: item.kind, year: item.published?.slice(0, 4) }} compact />
+        {item.image ? (
+          <img
+            src={item.image}
+            alt=""
+            decoding="async"
+            loading="lazy"
+            referrerPolicy="no-referrer"
+            className="press-item__photo"
+            onError={(e) => { e.currentTarget.style.display = 'none'; }}
+          />
+        ) : (
+          <ReleaseArtwork release={{ title: item.outlet, kind: item.kind, year: item.published?.slice(0, 4) }} compact />
+        )}
       </div>
 
       <div>
@@ -149,6 +161,16 @@ export default function Press() {
                             <span className="micro">Archive only</span>
                           )}
                         </div>
+                        {item.image && (
+                          <img
+                            className="dash-press-card__thumb"
+                            src={item.image}
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                            onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                          />
+                        )}
                         <strong>{item.title}</strong>
                         <p>{item.summary}</p>
                       </Tag>

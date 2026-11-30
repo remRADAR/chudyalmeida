@@ -8,6 +8,7 @@ import { PageTitle } from '../components/MotionKit.jsx';
 import { WidgetFrame } from '../components/WidgetFrame.jsx';
 import { ReleaseRow, Verified } from '../components/ReleaseRow.jsx';
 import { ArrowIcon, ExternalIcon } from '../components/Icons.jsx';
+import { coverFor } from '../lib/artwork.js';
 
 const FILTERS = [
   { id: 'all', label: 'Everything' },
@@ -156,6 +157,16 @@ export default function Catalog() {
                   <div className="dash-mini-catalog__row">
                     {dash.recentReleases.slice(0, 4).map((rel) => (
                       <Link key={rel.id} to={`/catalog/${rel.id}`} className="dash-mini-rel">
+                        {coverFor(rel) && (
+                          <img
+                            className="dash-mini-rel__cover"
+                            src={coverFor(rel)}
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                            referrerPolicy="no-referrer"
+                          />
+                        )}
                         <strong>{rel.title}</strong>
                         <span>{rel.kind} · {rel.year}</span>
                       </Link>

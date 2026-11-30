@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { artist } from '../content/artist.js';
 import { STACK_CARDS, getDashboardData } from '../lib/dashboard.js';
 import { ExternalIcon, PlatformIcon, PlayIcon } from './Icons.jsx';
+import { coverFor } from '../lib/artwork.js';
 
 export function ArtistDashboard({ isOpen = false, onCloseToGrid }) {
   const data = useMemo(() => getDashboardData(), []);
@@ -402,6 +403,16 @@ export function ArtistDashboard({ isOpen = false, onCloseToGrid }) {
                             className="dash-press-row"
                             aria-label={`${item.title} — ${item.outlet} (opens in a new tab)`}
                           >
+                            {item.image && (
+                              <img
+                                className="dash-press-row__thumb"
+                                src={item.image}
+                                alt=""
+                                loading="lazy"
+                                decoding="async"
+                                onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                              />
+                            )}
                             <div className="dash-press-row__copy">
                               <span className="dash-meta">
                                 {item.outlet} · {item.dateLabel}
@@ -537,6 +548,16 @@ export function ArtistDashboard({ isOpen = false, onCloseToGrid }) {
                           to={`/catalog/${rel.id}`}
                           className="dash-mini-rel"
                         >
+                          {coverFor(rel) && (
+                            <img
+                              className="dash-mini-rel__cover"
+                              src={coverFor(rel)}
+                              alt=""
+                              loading="lazy"
+                              decoding="async"
+                              referrerPolicy="no-referrer"
+                            />
+                          )}
                           <strong>{rel.title}</strong>
                           <span>
                             {rel.kind} · {rel.year}
@@ -584,6 +605,16 @@ export function ArtistDashboard({ isOpen = false, onCloseToGrid }) {
                           </span>
                           <ExternalIcon />
                         </div>
+                        {item.image && (
+                          <img
+                            className="dash-press-card__thumb"
+                            src={item.image}
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                            onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                          />
+                        )}
                         <strong>{item.title}</strong>
                         <p>{item.summary}</p>
                       </a>
