@@ -8,7 +8,7 @@ The project is adapted from the reusable React/Vite editorial portfolio baseline
 
 Public facts are recorded in [`docs/chudy-almeida-source-of-truth.md`](docs/chudy-almeida-source-of-truth.md) and represented in `src/content/`. Platform links are kept explicit. Unconfirmed credits, incomplete catalogue details, booking scope and uncleared photography are marked as open items instead of being guessed.
 
-**Asset rule:** every file in `public/media/` must be traceable to the artist or management. The repository currently ships only `placeholder-art.svg`. A previous revision contained 17 images that were byte-identical to another artist's project; they were removed, and a test now fails if any non-placeholder file appears there.
+**Asset rule:** every file in `public/media/` must be traceable to the artist or management. A previous revision contained 17 images that were byte-identical to another artist's project; they were removed, and a test fails if any file outside the approved allow-list (the abstract placeholder plate, the artist-supplied social preview `og-chudyalmeida.jpg`, and the `public/media/promo/` photography and reel) appears there.
 
 ## Visual direction
 
@@ -31,10 +31,18 @@ The design study is **After-dark Maputo editorial**: near-black surfaces, warm b
 
 ```bash
 npm ci
-npm test        # 26 content-integrity tests
+npm test        # content-integrity and geometry suite
 npm run build   # production bundle
 npm run epk     # regenerate the EPK PDF
 npm run dev
 ```
 
-The project is not published by this repository setup. Deployment and domain configuration remain intentionally separate until artist or management approval is available.
+## Deployment
+
+The site is published through **Cloudflare Pages** (project `chudyalmeida`), connected to this repository. Every push to `main` builds with `npm run build` and deploys the `dist/` bundle to production automatically; pull requests get preview checks. Live domains:
+
+- https://chudyalmeida.pages.dev
+- https://chudyalmeida.com
+- https://www.chudyalmeida.com
+
+The `.github/workflows/verify.yml` workflow runs the full test suite, the production build and the Playwright responsive sweep on every push and pull request, so a green run there means the Pages build can succeed too.
