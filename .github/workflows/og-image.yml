@@ -1,0 +1,48 @@
+name: Build social preview image
+
+# The link-preview JPEG is a binary, and binaries are the one thing that is
+# painful to review or regenerate by hand. So it is built here instead: from
+# scripts/og-source.json (a URL + crop spec) via scripts/build-og-image.py.
+# Change the spec, push, and the image rebuilds itself and commits back.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/og-source.json"
+      - "scripts/build-og-image.py"
+      - ".github/workflows/og-image.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow
+        run: pip install --quiet pillow
+
+      - name: Build the preview image from its source spec
+        run: python3 scripts/build-og-image.py
+
+      - name: Commit the rebuilt image
+        run: |
+          if git diff --quiet -- public/media/og-chudyalmeida.jpg; then
+            echo "Preview image already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/media/og-chudyalmeida.jpg
+          git commit -m "Rebuild social preview image from scripts/og-source.json"
+          git push
