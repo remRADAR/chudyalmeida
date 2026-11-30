@@ -1,19 +1,10 @@
 import { useState } from 'react';
-import { videos, channels, photography, mediaDisclosure } from '../content/media.js';
+import { promoReel, videos, channels, photography, mediaDisclosure } from '../content/media.js';
 import { useRevealOnMount } from '../components/Img.jsx';
 import { PageTitle } from '../components/MotionKit.jsx';
 import { ExternalIcon, PlayIcon } from '../components/Icons.jsx';
-import { art } from '../lib/artwork.js';
+import { SocialCards } from '../components/SocialCards.jsx';
 
-/**
- * Official YouTube player, loaded on demand.
- *
- * The archive renders four or five of these at once. Mounting every iframe
- * eagerly costs several megabytes of third-party JavaScript and blocks the
- * page's own load, so each card shows a lightweight poster until the visitor
- * asks for the video. The poster is a real button with a real label, and the
- * official source link is always available beside it.
- */
 function VideoPlayer({ video, poster = true }) {
   const [active, setActive] = useState(!poster);
 
@@ -30,8 +21,12 @@ function VideoPlayer({ video, poster = true }) {
           alt=""
           width="480"
           height="360"
-          loading="lazy"
           decoding="async"
+          ref={(el) => {
+            if (el?.complete) el.classList.add('is-loaded');
+          }}
+          onLoad={(e) => e.currentTarget.classList.add('is-loaded')}
+          onError={(e) => e.currentTarget.classList.add('is-loaded')}
         />
         <span className="player__play" aria-hidden="true"><PlayIcon /></span>
         <span className="player__label">{video.title}</span>
@@ -65,24 +60,51 @@ export default function Media() {
           <PageTitle accent=".">Media</PageTitle>
           <div className="page-head__stats" data-reveal data-reveal-delay="2">
             <div>
-              <p className="stat__n">{videos.length}</p>
-              <p className="stat__l">Confirmed videos</p>
+              <p className="stat__n">{videos.length + 1}</p>
+              <p className="stat__l">Video works</p>
+            </div>
+            <div>
+              <p className="stat__n">{photography.length}</p>
+              <p className="stat__l">Promo stills</p>
             </div>
             <div>
               <p className="stat__n">{channels.length}</p>
               <p className="stat__l">Official channels</p>
             </div>
-            <div>
-              <p className="stat__n">{photography.length}</p>
-              <p className="stat__l">Portrait supplied</p>
-            </div>
           </div>
         </div>
         <p className="lede" style={{ marginTop: '1.5rem' }} data-reveal>
-          Music videos, visuals and photography. Only releases confirmed through the artist’s own channel
-          are published, with official YouTube players embedded directly on this page.
+          Promotional stage reel, studio photography and official YouTube releases gathered in one visual archive.
         </p>
       </div>
+
+      <section className="section section--flush" aria-labelledby="reel-heading">
+        <div className="wrap">
+          <div className="section-head" data-reveal>
+            <div className="section-head__title">
+              <p className="eyebrow">Promotional reel</p>
+              <h2 className="h2" id="reel-heading">{promoReel.title}</h2>
+            </div>
+          </div>
+
+          <div className="promo-reel-card" data-reveal data-reveal-delay="1">
+            <video
+              src={promoReel.src}
+              poster={promoReel.poster}
+              controls
+              muted
+              loop
+              playsInline
+              preload="auto"
+              onLoadedData={(e) => e.currentTarget.classList.add('is-loaded')}
+            />
+            <div className="promo-reel-card__meta">
+              <span className="eyebrow eyebrow--plain">{promoReel.subtitle}</span>
+              <span className="micro">1280 × 720 · Stage &amp; showcase reel</span>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section className="section section--flush" aria-labelledby="videos-heading">
         <div className="wrap">
@@ -146,33 +168,33 @@ export default function Media() {
           <div className="section-head" data-reveal>
             <div className="section-head__title">
               <p className="eyebrow">Photography</p>
-              <h2 className="h2" id="gallery-heading">Artist portrait</h2>
+              <h2 className="h2" id="gallery-heading">Promotional stills</h2>
             </div>
-            <span className="badge badge--warn">Clearance pending</span>
+            <span className="badge badge--gold">Artist supplied</span>
           </div>
 
-          <div className="gallery" data-reveal data-reveal-delay="1">
+          <div className="promo-gallery" data-reveal data-reveal-delay="1">
             {photography.map((shot) => (
-              <figure
-                className="gallery__cell gallery__cell--tall"
-                key={shot.id}
-                style={{ margin: 0 }}
-              >
-                <div className="media-photo" role="img" aria-label={art.artistPortrait.alt}>
-                  <img src={art.artistPortrait.src} alt={art.artistPortrait.alt} width={art.artistPortrait.width} height={art.artistPortrait.height} />
+              <figure className="promo-gallery__card" key={shot.id}>
+                <div className="promo-gallery__frame">
+                  <img
+                    src={shot.src}
+                    alt={`${shot.title} — ${shot.caption}`}
+                    decoding="async"
+                    ref={(el) => {
+                      if (el?.complete) el.classList.add('is-loaded');
+                    }}
+                    onLoad={(e) => e.currentTarget.classList.add('is-loaded')}
+                    onError={(e) => e.currentTarget.classList.add('is-loaded')}
+                  />
                 </div>
-                <figcaption className="gallery__cap">
+                <figcaption className="promo-gallery__cap">
                   <b>{shot.title}</b>
                   <span>{shot.caption}</span>
                 </figcaption>
               </figure>
             ))}
           </div>
-
-          <p className="disclosure" data-reveal>
-            <strong>Asset status</strong>
-            {photography[0]?.rightsNote}
-          </p>
         </div>
       </section>
 
@@ -185,23 +207,7 @@ export default function Media() {
             </div>
           </div>
 
-          <div className="channel-grid" data-reveal data-reveal-delay="1">
-            {channels.map((c) => (
-              <a
-                key={c.id}
-                className="channel"
-                href={c.url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>
-                  <b>{c.label}</b>
-                  <small>{c.handle} · {c.role}</small>
-                </span>
-                <ExternalIcon />
-              </a>
-            ))}
-          </div>
+          <SocialCards profiles={channels} />
 
           <p className="disclosure" data-reveal>
             <strong>Media policy</strong>

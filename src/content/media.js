@@ -1,5 +1,13 @@
-/** Official media confirmed from Chudy Almeida’s public YouTube channel. */
+/** Official media confirmed from Chudy Almeida’s public YouTube channel and promotional assets. */
 import { artist } from './artist.js';
+
+export const promoReel = {
+  id: 'promo-stage-reel',
+  title: 'Live Stage & Visual Reel',
+  subtitle: 'Promotional reel · Chudy Almeida',
+  src: '/media/promo/promo-reel.mp4',
+  poster: '/media/promo/image-1.jpg',
+};
 
 export const videos = [
   { id: 'matimba-official', title: 'Matimba', subtitle: 'Official video · Unshakable · 2026', kind: 'Official video', year: 2026, currentProject: true, provider: 'youtube', videoId: 'tzdEEsPFtIA', url: 'https://www.youtube.com/watch?v=tzdEEsPFtIA', confirmedBy: 'Chudy Almeida official YouTube channel' },
@@ -9,6 +17,14 @@ export const videos = [
 ];
 
 export const channels = artist.profileLinks;
-export const photography = [{ id: 'artist-portrait', title: 'Artist portrait', caption: 'Portrait pending artist approval', src: '/media/placeholder-art.svg', ratio: '4 / 5', isPlaceholder: true, rightsNote: 'No portrait is rendered until the artist or management supplies a cleared asset. The files currently in public/media belong to another artist and must not be used.' }];
-export const mediaDisclosure = 'Videos are listed from Chudy Almeida’s public YouTube channel. Portraits and release artwork remain placeholders until cleared assets are supplied by the artist or management.';
-export default { videos, channels, photography, mediaDisclosure };
+
+export const photography = [
+  { id: 'promo-1', title: 'Stage Performance I', caption: 'Live vocal performance · Cobalt series', src: '/media/promo/image-1.jpg', ratio: '2 / 3', isPlaceholder: false },
+  { id: 'promo-2', title: 'Stage Performance II', caption: 'Broadcast studio appearance', src: '/media/promo/image-2.jpg', ratio: '2 / 3', isPlaceholder: false },
+  { id: 'promo-3', title: 'Television Spotlight', caption: 'Live set · Silver series', src: '/media/promo/image-3.jpg', ratio: '2 / 3', isPlaceholder: false },
+  { id: 'promo-4', title: 'Studio Interview', caption: 'On-air conversation & acoustic session', src: '/media/promo/image-4.jpg', ratio: '2 / 3', isPlaceholder: false },
+  { id: 'promo-5', title: 'Stage Performance III', caption: 'Live vocal set · Silver series', src: '/media/promo/image-5.jpg', ratio: '2 / 3', isPlaceholder: false },
+];
+
+export const mediaDisclosure = 'Videos are listed from Chudy Almeida’s public YouTube channel alongside promotional stage photography and reel supplied for the portfolio.';
+export default { promoReel, videos, channels, photography, mediaDisclosure };

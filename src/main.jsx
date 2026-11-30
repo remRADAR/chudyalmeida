@@ -17,6 +17,7 @@ import './styles/reconstruction.css';
 import './styles/modern-pass.css';
 import './styles/chudy.css';
 import './styles/chudy-home.css';
+import './styles/vante.css';
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>

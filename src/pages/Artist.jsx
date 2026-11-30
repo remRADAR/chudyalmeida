@@ -5,6 +5,7 @@ import { useRevealOnMount } from '../components/Img.jsx';
 import { PageTitle } from '../components/MotionKit.jsx';
 import { Verified } from '../components/ReleaseRow.jsx';
 import { ChevronIcon, DownloadIcon, ExternalIcon } from '../components/Icons.jsx';
+import { SocialCards } from '../components/SocialCards.jsx';
 import { art } from '../lib/artwork.js';
 
 const EPK_PATH = '/downloads/chudy-almeida-epk.pdf';
@@ -40,7 +41,19 @@ export default function Artist() {
         <div className="wrap">
           <div className="epk">
             <div className="epk__portrait" data-reveal>
-              <img src={art.profilePortrait.src} alt={art.profilePortrait.alt} width={art.profilePortrait.width} height={art.profilePortrait.height} />
+              <img
+                src={art.profilePortrait.src}
+                alt={art.profilePortrait.alt}
+                width={art.profilePortrait.width}
+                height={art.profilePortrait.height}
+                decoding="async"
+                fetchpriority="high"
+                ref={(el) => {
+                  if (el?.complete) el.classList.add('is-loaded');
+                }}
+                onLoad={(e) => e.currentTarget.classList.add('is-loaded')}
+                onError={(e) => e.currentTarget.classList.add('is-loaded')}
+              />
               <span className="epk__portrait-caption">Artist file · {new Date().getFullYear()}</span>
             </div>
 
@@ -174,26 +187,16 @@ export default function Artist() {
       </section>
 
       {/* ---------------------------------------------------------- links */}
-      <section className="section" aria-labelledby="links-heading">
+      <section className="section" id="contact" aria-labelledby="links-heading">
         <div className="wrap">
           <div className="section-head" data-reveal>
             <div className="section-head__title">
-              <p className="eyebrow">Follow &amp; listen</p>
-              <h2 className="h2" id="links-heading">Social &amp; music profiles</h2>
+              <p className="eyebrow">Follow &amp; connect</p>
+              <h2 className="h2" id="links-heading">Social, music &amp; enquiries</h2>
             </div>
           </div>
 
-          <div className="channel-grid" data-reveal data-reveal-delay="1">
-            {artist.profileLinks.map((profile) => (
-                <a key={profile.id} className="channel" href={profile.url} target="_blank" rel="noopener noreferrer">
-                  <span>
-                    <b>{profile.label}</b>
-                    <small>{profile.handle} · {profile.role}</small>
-                  </span>
-                  <ExternalIcon />
-                </a>
-            ))}
-          </div>
+          <SocialCards profiles={artist.profileLinks} />
 
           <p className="disclosure" data-reveal>
             <strong>Booking and press enquiries</strong>

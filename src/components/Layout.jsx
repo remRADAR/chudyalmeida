@@ -7,12 +7,9 @@ import { useScrollLock } from '../lib/motion.js';
 import { ExternalIcon } from './Icons.jsx';
 
 function Wordmark() {
-  const [first, ...rest] = artist.displayName.split(' ');
   return (
     <Link to="/" className="wordmark" aria-label={`${artist.displayName} — home`}>
-      <b>{first}</b>
-      <b>{rest.join(' ')}</b>
-      <span>{site.tagline}</span>
+      <b>{artist.displayName}</b>
     </Link>
   );
 }

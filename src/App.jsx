@@ -27,9 +27,6 @@ function ScrollManager() {
     window.scrollTo(0, 0);
   }, [pathname, hash]);
 
-  // A new route changes the document height, so every scroll-driven effect has
-  // to re-measure. Without this, parallax layers on the incoming page would sit
-  // at the previous page's offsets until the reader scrolled.
   useEffect(() => {
     const t = window.setTimeout(refreshScroll, 60);
     return () => window.clearTimeout(t);
@@ -41,10 +38,10 @@ function ScrollManager() {
 function NotFound() {
   return (
     <main id="main" className="wrap page-head" style={{ minHeight: '60vh' }}>
-      <p className="eyebrow">Error 404 \u2014 Not found</p>
+      <p className="eyebrow">Error 404 — Not found</p>
       <h1 className="page-head__title">Nothing here<span className="serif-italic">.</span></h1>
       <p className="lede" style={{ marginTop: '1.25rem' }}>
-        That page is not part of {artist.displayName}\u2019s portfolio.
+        That page is not part of {artist.displayName}’s portfolio.
       </p>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', marginTop: '1.75rem', alignItems: 'center' }}>
         <Link className="btn" to="/">Back to home</Link>
@@ -56,15 +53,20 @@ function NotFound() {
 
 export default function App() {
   const { pathname } = useLocation();
+  const isHomeEntry = pathname === '/';
 
   return (
     <div className="shell">
       <a className="skip-link" href="#main">Skip to content</a>
       <ScrollManager />
-      <ScrollRail />
       <SEO />
-      <Header />
-      <div className="route-view" key={pathname} style={{ flex: '1 0 auto' }}>
+      {!isHomeEntry && <ScrollRail />}
+      {!isHomeEntry && <Header />}
+      <div
+        className={isHomeEntry ? 'route-view route-view--flat' : 'route-view'}
+        key={pathname}
+        style={{ flex: '1 0 auto' }}
+      >
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/catalog" element={<Catalog />} />
@@ -75,8 +77,8 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </div>
-      <Footer />
-      <BackToTop />
+      {!isHomeEntry && <Footer />}
+      {!isHomeEntry && <BackToTop />}
     </div>
   );
 }

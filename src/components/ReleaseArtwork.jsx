@@ -3,17 +3,8 @@ import { isCoverPending } from '../lib/artwork.js';
 /**
  * Release artwork plate.
  *
- * No cleared cover art has been supplied for Chudy Almeida's catalogue, so the
- * plate is a designed, text-led composition rather than an <img> pointing at a
- * file that does not exist. That is deliberate: a broken image is never an
- * acceptable fallback, and another artist's artwork must never stand in for
- * Chudy's.
- *
- * The plate is announced as "artwork pending" rather than as the real cover, so
- * a screen-reader user is never told a cover exists when it does not.
- *
- * When a cleared cover is registered in `src/lib/artwork.js`, `coverFor()`
- * returns a real path and this component renders it instead of the plate.
+ * When a cleared square cover is not yet supplied, renders an architectural
+ * vinyl sleeve composition with clean monochrome typography and hairline disc geometry.
  */
 export function ReleaseArtwork({ release, compact = false }) {
   const title = release?.title ?? 'Release';
@@ -32,6 +23,12 @@ export function ReleaseArtwork({ release, compact = false }) {
           : `Official cover artwork for ${title}`
       }
     >
+      <svg className="release-visual__disc" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="46" />
+        <circle cx="60" cy="60" r="32" />
+        <circle cx="60" cy="60" r="14" />
+        <circle cx="60" cy="60" r="3" />
+      </svg>
       <span className="release-visual__top">
         {kind}
         {year ? <> <i>·</i> {year}</> : null}

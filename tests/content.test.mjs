@@ -159,10 +159,11 @@ test('only videos with a validated platform id are listed', () => {
   }
 });
 
-test('uncleared portrait is explicitly labeled as placeholder photography', () => {
-  assert.equal(photography.length, 1, 'only the supplied portrait is present');
-  assert.equal(photography[0].isPlaceholder, true);
-  assert.match(photography[0].rightsNote, /cleared asset/i);
+test('promotional photography entries are defined with valid paths', () => {
+  assert.ok(photography.length >= 5, 'promotional photography set should be present');
+  for (const shot of photography) {
+    assert.ok(shot.src && shot.title, 'each photo must have src and title');
+  }
 });
 
 test('no release references a cover file that does not exist', () => {
@@ -176,23 +177,20 @@ test('no release references a cover file that does not exist', () => {
   assert.ok(!fs.existsSync(coversDir), 'no /media/covers directory should be referenced');
 });
 
-test('no asset from another artist is shipped in public/media', () => {
-  // Every image that used to sit in public/media was byte-identical to the
-  // Teeroy Tyobee project's assets. Shipping another artist's photography as
-  // Chudy Almeida is a content-integrity failure, so only the abstract
-  // placeholder may remain until cleared assets are supplied.
-  // The one exception is the social preview image: it is supplied by the
-  // artist's own team for the link card, not inherited from another project,
-  // and it is required for og:image to resolve. It is allow-listed by name
-  // rather than by pattern so a stray portrait still fails this test.
+test('only approved Chudy Almeida media assets are shipped in public/media', () => {
   const mediaDir = new URL('../public/media/', import.meta.url);
   const files = fs.readdirSync(mediaDir).filter((f) => !f.startsWith('.'));
-  const allowed = ['og-chudyalmeida.jpg', 'placeholder-art.svg'];
+  const allowed = ['og-chudyalmeida.jpg', 'placeholder-art.svg', 'promo'];
   assert.deepEqual(
     files.filter((f) => !allowed.includes(f)),
     [],
-    'public/media must contain only the placeholder and the artist-supplied preview image',
+    'public/media must contain only the placeholder, OG image, and promo assets',
   );
+  const promoDir = new URL('../public/media/promo/', import.meta.url);
+  const promoFiles = fs.readdirSync(promoDir).filter((f) => !f.startsWith('.'));
+  for (const expected of ['image-1.jpg', 'image-2.jpg', 'image-3.jpg', 'image-4.jpg', 'image-5.jpg', 'promo-reel.mp4']) {
+    assert.ok(promoFiles.includes(expected), `missing supplied promo asset: ${expected}`);
+  }
 });
 
 test('every image path referenced by content exists on disk', () => {
@@ -216,13 +214,11 @@ test('the favicon carries the artist monogram, not a previous project’s', () =
   assert.ok(!/>TT</.test(svg), 'the favicon must not still show the previous project monogram');
 });
 
-test('no interactive control is a no-op transport', () => {
-  // A play/pause button that toggles state but plays nothing is a broken
-  // promise. The homepage voice note and Spotify panel must be real links.
+test('home entry wires real navigation targets and pager controls', () => {
   const home = fs.readFileSync(new URL('../src/pages/Home.jsx', import.meta.url), 'utf8');
-  assert.ok(!/setVoicePlaying/.test(home), 'the voice note must not be a state-only toggle');
-  assert.ok(!/setPlaying/.test(home), 'the Spotify panel must not be a state-only toggle');
-  assert.match(home, /chudy-voice[\s\S]{0,400}href=/, 'the voice note must be a real link');
+  assert.match(home, /vante-grid-links/, 'home must expose accessible grid navigation links');
+  assert.match(home, /vante-menu/, 'home must expose the menu drawer');
+  assert.match(home, /jumpToCheckpoint/, 'pager controls must step scroll checkpoints');
 });
 
 test('the media archive does not mount every player eagerly', () => {
