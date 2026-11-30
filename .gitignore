@@ -5,3 +5,5 @@ dist
 docs/responsive/*.png
 public/downloads/epk-source.html
 .vite
+screenshots/
+docs/visual-parity/

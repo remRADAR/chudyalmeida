@@ -1,14 +1,48 @@
+import { useState } from 'react';
 import { videos, channels, photography, mediaDisclosure } from '../content/media.js';
 import { useRevealOnMount } from '../components/Img.jsx';
-import { ExternalIcon } from '../components/Icons.jsx';
+import { PageTitle } from '../components/MotionKit.jsx';
+import { ExternalIcon, PlayIcon } from '../components/Icons.jsx';
 import { art } from '../lib/artwork.js';
 
-/** Embedded official YouTube player. The source remains visible without redirecting visitors away. */
-function VideoPlayer({ video }) {
+/**
+ * Official YouTube player, loaded on demand.
+ *
+ * The archive renders four or five of these at once. Mounting every iframe
+ * eagerly costs several megabytes of third-party JavaScript and blocks the
+ * page's own load, so each card shows a lightweight poster until the visitor
+ * asks for the video. The poster is a real button with a real label, and the
+ * official source link is always available beside it.
+ */
+function VideoPlayer({ video, poster = true }) {
+  const [active, setActive] = useState(!poster);
+
+  if (!active) {
+    return (
+      <button
+        type="button"
+        className="player player--facade"
+        onClick={() => setActive(true)}
+        aria-label={`Play ${video.title} — official Chudy Almeida video`}
+      >
+        <img
+          src={`https://i.ytimg.com/vi/${video.videoId}/hqdefault.jpg`}
+          alt=""
+          width="480"
+          height="360"
+          loading="lazy"
+          decoding="async"
+        />
+        <span className="player__play" aria-hidden="true"><PlayIcon /></span>
+        <span className="player__label">{video.title}</span>
+      </button>
+    );
+  }
+
   return (
     <div className="player">
       <iframe
-        src={`https://www.youtube-nocookie.com/embed/${video.videoId}?rel=0&modestbranding=1&playsinline=1`}
+        src={`https://www.youtube-nocookie.com/embed/${video.videoId}?rel=0&modestbranding=1&playsinline=1&autoplay=1`}
         title={`${video.title} — official Chudy Almeida video`}
         loading="lazy"
         allow="autoplay; encrypted-media; picture-in-picture; web-share; compute-pressure"
@@ -28,9 +62,7 @@ export default function Media() {
       <div className="wrap page-head">
         <p className="eyebrow" data-reveal>Visual world</p>
         <div className="page-head__row">
-          <h1 className="page-head__title" data-reveal data-reveal-delay="1">
-            Media<span className="serif-italic">.</span>
-          </h1>
+          <PageTitle accent=".">Media</PageTitle>
           <div className="page-head__stats" data-reveal data-reveal-delay="2">
             <div>
               <p className="stat__n">{videos.length}</p>
@@ -71,7 +103,7 @@ export default function Media() {
           </div>
 
           <div className="video-feature" data-reveal data-reveal-delay="1">
-            <VideoPlayer video={lead} />
+            <VideoPlayer video={lead} poster={false} />
             <div>
               <p className="eyebrow eyebrow--plain">{lead.subtitle}</p>
               <p className="body" style={{ marginTop: '1rem' }}>

@@ -4,7 +4,7 @@ export const site = {
   tagline: 'Official artist portfolio',
   description: 'The official portfolio of Chudy Almeida — a Mozambican singer and songwriter from Maputo. Catalogue, press, media and artist profile.',
   url: 'https://chudyalmeida.com',
-  artDirectionNote: 'This first visual direction is an editorial study for the artist. Portraits and release artwork remain placeholders until cleared assets are supplied.',
+  artDirectionNote: 'Editorial study for the artist. Portraits and release artwork remain placeholders until cleared assets are supplied by the artist or management.',
 };
 export const nav = [
   { to: '/', label: 'Home', index: '01' },

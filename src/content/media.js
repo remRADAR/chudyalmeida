@@ -9,6 +9,6 @@ export const videos = [
 ];
 
 export const channels = artist.profileLinks;
-export const photography = [{ id: 'artist-portrait', title: 'Artist portrait', caption: 'Portrait asset pending artist approval', src: 'artistPortrait', ratio: '4 / 5', isPlaceholder: true, rightsNote: 'No portrait is rendered until the artist or management supplies a cleared asset.' }];
+export const photography = [{ id: 'artist-portrait', title: 'Artist portrait', caption: 'Portrait pending artist approval', src: '/media/placeholder-art.svg', ratio: '4 / 5', isPlaceholder: true, rightsNote: 'No portrait is rendered until the artist or management supplies a cleared asset. The files currently in public/media belong to another artist and must not be used.' }];
 export const mediaDisclosure = 'Videos are listed from Chudy Almeida’s public YouTube channel. Portraits and release artwork remain placeholders until cleared assets are supplied by the artist or management.';
 export default { videos, channels, photography, mediaDisclosure };

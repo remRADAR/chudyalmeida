@@ -34,3 +34,62 @@
 .chudy-home__next { display: grid; gap: .7rem; margin: 0 1.65rem; }.chudy-home__next a { display: flex; align-items: center; justify-content: space-between; padding: .95rem 1rem; border: 1px solid rgba(255,255,255,.2); border-radius: .8rem; font-size: .73rem; font-weight: 700; }.chudy-home__next a:hover, .chudy-home__next a:focus-visible { border-color: #fff; }.chudy-home__next span { font-size: 1.1rem; }.chudy-home__source { padding: 1.4rem 2rem 0; color: #676767; font-size: .6rem; text-align: center; }
 @media (min-width: 760px) { .chudy-home { min-height: 100vh; }.chudy-hero__portrait { height: 42rem; }.chudy-intro { padding-inline: 5rem; }.chudy-spotify, .chudy-video { margin-inline: 3rem; }.chudy-home__next { margin-inline: 3rem; } }
 @media (prefers-reduced-motion: reduce) { .chudy-voice.is-playing .chudy-waveform i { animation: none; } .chudy-platforms a { transition: none; } }
+
+/* The voice-note control is a real link to the official channel, not a
+   transport that plays nothing. Keep the pill look, drop the button affordance. */
+a.chudy-voice { text-decoration: none; transition: transform 240ms var(--ease-out), box-shadow 240ms var(--ease-out); }
+a.chudy-voice:hover, a.chudy-voice:focus-visible { transform: translateY(-1px); box-shadow: 0 .5rem 0 rgba(255,255,255,.16); }
+a.chudy-voice:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.chudy-spotify__control { text-decoration: none; }
+.chudy-spotify__control:focus-visible { outline: 2px solid #1ed760; outline-offset: 4px; border-radius: .6rem; }
+
+/* ------------------------------------------------- pending-asset hero ----- */
+/* With no cleared portrait, a tall cropped frame is just dead space. The
+   pending state becomes a deliberate editorial plate: a shorter, centred
+   composition that reads as a designed holding state rather than a missing
+   image. When a real portrait is registered the default rules take over. */
+.chudy-hero__portrait[data-pending='true'] {
+  height: clamp(15rem, 52vw, 24rem);
+  margin: 0 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 1.1rem;
+}
+.chudy-hero__portrait[data-pending='true'] img {
+  object-fit: cover;
+  object-position: center 42%;
+  opacity: 0.9;
+}
+.chudy-hero__portrait[data-pending='true'] .chudy-hero__shade {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 30%, rgba(0, 0, 0, 0.35) 70%, #000 100%);
+}
+.chudy-hero__portrait[data-pending='true'] + h1 { margin-top: -1.6rem; }
+
+/* The platform rail is a single optical row: equal boxes, equal icon size. */
+.chudy-platforms { display: flex; align-items: center; justify-content: center; gap: 0.55rem; }
+.chudy-platforms a {
+  display: grid;
+  width: 2.6rem;
+  height: 2.6rem;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  transition: border-color 220ms var(--ease-out), transform 220ms var(--ease-out);
+}
+.chudy-platforms a:hover,
+.chudy-platforms a:focus-visible { border-color: #fff; transform: translateY(-2px); }
+.chudy-platforms a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.chudy-platforms svg { width: 1.05rem; height: 1.05rem; }
+.chudy-platforms__play { display: grid; place-items: center; }
+
+/* The voice pill is a link, so it must not out-shout the artist's name. */
+a.chudy-voice { min-height: 2.4rem; padding: 0.2rem 0.7rem 0.2rem 0.3rem; }
+a.chudy-voice .chudy-voice__mic { width: 1.75rem; height: 1.75rem; }
+a.chudy-voice .chudy-voice__wave { width: 4.6rem; }
+a.chudy-voice .chudy-voice__status { font-size: 0.5rem; letter-spacing: 0.1em; }
+
+/* Body copy reads better left-aligned once it runs past a couple of lines. */
+@media (max-width: 520px) {
+  .chudy-intro { padding-inline: 1.35rem; text-align: left; }
+  .chudy-intro p { margin: 0; }
+  .chudy-hero h1 { letter-spacing: -0.055em; }
+}

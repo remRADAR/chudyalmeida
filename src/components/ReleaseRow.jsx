@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import { ExternalIcon, CheckIcon, AlertIcon } from './Icons.jsx';
 import { PlayableReleaseArtwork } from './PlayableReleaseArtwork.jsx';
 import { videos } from '../content/media.js';
+import { useSpringHover } from '../motion/hooks.js';
+import { SPRINGS } from '../motion/spec.js';
 
 /** Marks a destination as external, with the target announced to assistive tech. */
 export function ExtLink({ href, children, className = '', label }) {
@@ -43,8 +45,13 @@ export function ReleaseRow({ release, showTracks = false }) {
     ? videos.find((item) => item.videoId === release.videoId)
     : null;
 
+  // The row's fill and padding shift are driven by the prompt's service-row
+  // spring (240/26) rather than a fixed CSS transition. The end state is the
+  // site's own — see [data-spring='row-catalogue'] in motion-lumora.css.
+  const { ref } = useSpringHover(SPRINGS.serviceRowFill);
+
   return (
-    <li className="rel">
+    <li className="rel" ref={ref} data-spring="row-catalogue">
       <span className="rel__year">{release.year ?? '—'}</span>
       <PlayableReleaseArtwork release={release} video={video} compact className="rel__thumb" />
 
