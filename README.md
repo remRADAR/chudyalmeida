@@ -39,10 +39,10 @@ npm run dev
 
 ## Deployment
 
-The site is published through **Cloudflare Pages** (project `chudyalmeida`), connected to this repository. Every push to `main` builds with `npm run build` and deploys the `dist/` bundle to production automatically; pull requests get preview checks. Live domains:
+The site is hosted as a **Cloudflare Worker with static assets** (Worker `chudyalmeida`), built automatically by the connected Cloudflare build pipeline on every push to `main`: `bun run build`, then `wrangler deploy` uploads the `dist/` bundle and the module Worker.
 
-- https://chudyalmeida.pages.dev
-- https://chudyalmeida.com
-- https://www.chudyalmeida.com
+- Static assets (including deep links and refreshes) are served by the assets layer; `not_found_handling: single-page-application` keeps the SPA fallback.
+- `POST /api/ai` is handled by `worker.js` with the Workers AI `AI` binding (port of the former Pages Function).
+- Live domains: https://chudyalmeida.com, https://www.chudyalmeida.com, https://chudyalmeida.teeroy-tyobee.workers.dev
 
-The `.github/workflows/verify.yml` workflow runs the full test suite, the production build and the Playwright responsive sweep on every push and pull request, so a green run there means the Pages build can succeed too.
+The `.github/workflows/verify.yml` workflow runs the full test suite, the production build and the Playwright responsive sweep on every push and pull request, so a green run there means the deploy build can succeed too.
