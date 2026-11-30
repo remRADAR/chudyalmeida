@@ -24,10 +24,13 @@ export function ReleaseArtwork({ release, compact = false }) {
       }
     >
       <svg className="release-visual__disc" viewBox="0 0 120 120" aria-hidden="true">
-        <circle cx="60" cy="60" r="46" />
+        <circle cx="60" cy="60" r="50" />
+        <circle cx="60" cy="60" r="41" strokeDasharray="1.5 2.5" />
         <circle cx="60" cy="60" r="32" />
-        <circle cx="60" cy="60" r="14" />
-        <circle cx="60" cy="60" r="3" />
+        <circle cx="60" cy="60" r="22" strokeDasharray="2 3" />
+        <circle cx="60" cy="60" r="12" />
+        <circle cx="60" cy="60" r="2.8" />
+        <path d="M60 6v8M60 106v8M6 60h8M106 60h8" />
       </svg>
       <span className="release-visual__top">
         {kind}

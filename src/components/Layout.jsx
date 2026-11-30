@@ -4,7 +4,7 @@ import { nav, site } from '../content/site.js';
 import { artist } from '../content/artist.js';
 import { featuredRelease } from '../lib/catalog.js';
 import { useScrollLock } from '../lib/motion.js';
-import { ExternalIcon } from './Icons.jsx';
+import { ArrowUpIcon, CloseIcon, ExternalIcon, MenuIcon } from './Icons.jsx';
 
 function Wordmark() {
   return (
@@ -73,6 +73,7 @@ export function Header() {
               onClick={() => setOpen((v) => !v)}
             >
               <span className="burger__label">{open ? 'Close' : 'Menu'}</span>
+              {open ? <CloseIcon width="13" height="13" /> : <MenuIcon width="14" height="14" />}
             </button>
           </div>
         </div>
@@ -210,7 +211,9 @@ export function BackToTop() {
       onClick={toTop}
     >
       <span className="to-top__label">Back to top</span>
-      <span className="to-top__arrow" aria-hidden="true">↑</span>
+      <span className="to-top__arrow" aria-hidden="true">
+        <ArrowUpIcon width="13" height="13" />
+      </span>
     </button>
   );
 }

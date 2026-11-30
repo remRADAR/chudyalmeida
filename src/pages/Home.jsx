@@ -25,8 +25,13 @@ import {
   sampleRibbonPoint,
   span,
 } from '../lib/ribbonMath.js';
-import { WIDGET_SCROLL_THRESHOLD, shouldRevealWidgetStack } from '../lib/dashboard.js';
-import { ArtistDashboard } from '../components/ArtistDashboard.jsx';
+import {
+  ArrowIcon,
+  ArrowLeftIcon,
+  CloseIcon,
+  ExternalIcon,
+  MenuIcon,
+} from '../components/Icons.jsx';
 
 const SAMPLES = 1200;
 
@@ -65,7 +70,7 @@ void main(){
   gl_FragColor=vec4(mix(c,vec3(1.),edge*.1),a);
 }`;
 
-const CHECKPOINTS = [0, 0.34, 0.87, 1];
+const CHECKPOINTS = [0, 0.34, 1];
 
 export default function Home() {
   const navigate = useNavigate();
@@ -83,11 +88,9 @@ export default function Home() {
   const nameRef = useRef(null);
   const navigateRef = useRef(navigate);
   navigateRef.current = navigate;
-  const dismissedRef = useRef(false);
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [gridReady, setGridReady] = useState(false);
-  const [widgetOpen, setWidgetOpen] = useState(false);
   const [aspect, setAspect] = useState(() =>
     typeof window !== 'undefined' && window.innerHeight > 0
       ? window.innerWidth / window.innerHeight
@@ -100,26 +103,15 @@ export default function Home() {
     [],
   );
 
-  // Close menu or overlay with Escape
+  // Close menu with Escape
   useEffect(() => {
-    if (!menuOpen && !widgetOpen) return undefined;
+    if (!menuOpen) return undefined;
     const onKey = (e) => {
-      if (e.key !== 'Escape') return;
-      if (menuOpen) {
-        setMenuOpen(false);
-      } else if (widgetOpen) {
-        dismissedRef.current = true;
-        setWidgetOpen(false);
-        const track = trackRef.current;
-        if (track) {
-          const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
-          window.scrollTo({ top: CHECKPOINTS[2] * maxScroll, behavior: 'smooth' });
-        }
-      }
+      if (e.key === 'Escape') setMenuOpen(false);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [menuOpen, widgetOpen]);
+  }, [menuOpen]);
 
   // Precompute accessible grid link rects whenever viewport aspect changes
   const gridSlots = useMemo(() => {
@@ -343,23 +335,23 @@ export default function Home() {
     resize();
     window.addEventListener('resize', resize);
 
-    let target = reducedMotion ? 0.87 : 0;
-    let p = reducedMotion ? 0.87 : 0;
+    let target = reducedMotion ? 1 : 0;
+    let p = reducedMotion ? 1 : 0;
     let lastGridReady = false;
-    let lastWidgetOpen = false;
     let contextLost = false;
     let frameId = 0;
     let disposed = false;
 
     const readScroll = () => {
+      if (reducedMotion) {
+        target = 1;
+        return;
+      }
       const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
-      const scrollRatio = clamp(window.scrollY / maxScroll);
-      target = reducedMotion ? Math.max(0.87, scrollRatio) : scrollRatio;
-      if (target < 0.89) dismissedRef.current = false;
+      target = clamp(window.scrollY / maxScroll);
       if (target < 0.16) setCheckpointIdx(0);
       else if (target < 0.72) setCheckpointIdx(1);
-      else if (target < WIDGET_SCROLL_THRESHOLD) setCheckpointIdx(2);
-      else setCheckpointIdx(3);
+      else setCheckpointIdx(2);
     };
     window.addEventListener('scroll', readScroll, { passive: true });
     readScroll();
@@ -476,20 +468,13 @@ export default function Home() {
         setGridReady(readyNow);
       }
 
-      const widgetNow = shouldRevealWidgetStack(pp, { dismissed: dismissedRef.current });
-      if (widgetNow !== lastWidgetOpen) {
-        lastWidgetOpen = widgetNow;
-        setWidgetOpen(widgetNow);
-      }
-
       stage.dataset.scrollProgress = pp.toFixed(3);
       stage.dataset.gridReady = readyNow ? 'true' : 'false';
-      stage.dataset.widgetOpen = widgetNow ? 'true' : 'false';
       renderer.render(scene, camera);
     };
 
     const hitTest = (clientX, clientY) => {
-      if (p <= 0.86 || shouldRevealWidgetStack(p, { dismissed: dismissedRef.current })) return null;
+      if (p <= 0.86) return null;
       const nx = clientX / W - 0.5;
       const ny = 0.5 - clientY / H;
       for (const c of cards) {
@@ -632,28 +617,11 @@ export default function Home() {
     window.scrollTo({ top: CHECKPOINTS[nextIdx] * maxScroll, behavior: 'smooth' });
   };
 
-  const openWidgetStack = () => {
-    dismissedRef.current = false;
-    const track = trackRef.current;
-    if (!track) return;
-    const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
-    window.scrollTo({ top: maxScroll, behavior: 'smooth' });
-  };
-
-  const closeWidgetToGrid = () => {
-    dismissedRef.current = true;
-    setWidgetOpen(false);
-    const track = trackRef.current;
-    if (!track) return;
-    const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
-    window.scrollTo({ top: CHECKPOINTS[2] * maxScroll, behavior: 'smooth' });
-  };
-
   return (
     <main id="main">
       <div id="track" ref={trackRef}>
         <section
-          className={`stage${widgetOpen ? ' has-widget' : ''}`}
+          className="stage"
           id="stage"
           ref={stageRef}
           data-testid="vante-stage"
@@ -680,7 +648,7 @@ export default function Home() {
           <canvas id="gl" ref={canvasRef} data-testid="ribbon-canvas" />
 
           <div
-            className={`vante-grid-links${gridReady && !widgetOpen ? ' is-ready' : ''}`}
+            className={`vante-grid-links${gridReady ? ' is-ready' : ''}`}
             aria-label="Featured portfolio sections"
           >
             {gridSlots.map(({ card, slot }) => (
@@ -688,7 +656,7 @@ export default function Home() {
                 key={card.id}
                 to={card.to}
                 className="vante-grid-link"
-                tabIndex={gridReady && !widgetOpen ? 0 : -1}
+                tabIndex={gridReady ? 0 : -1}
                 aria-label={`${card.title} — go to ${card.section}`}
                 style={{
                   left: `${slot.leftPct}%`,
@@ -698,14 +666,18 @@ export default function Home() {
                 }}
               >
                 <span className="vante-grid-link__meta">
-                  {card.indexLabel} / {card.section} ↗
+                  <span>
+                    {card.indexLabel} / {card.section}
+                  </span>
+                  <ExternalIcon width="11" height="11" />
                 </span>
               </Link>
             ))}
           </div>
 
           <Link id="hint" ref={hintRef} to={`/catalog/${featured.id}`}>
-            {featured.title.toUpperCase()} EP &nbsp;→
+            <span>{featured.title.toUpperCase()} EP</span>
+            <ArrowIcon width="13" height="13" />
           </Link>
 
           <header className="top">
@@ -720,7 +692,7 @@ export default function Home() {
                 disabled={checkpointIdx === 0}
                 onClick={() => jumpToCheckpoint(-1)}
               >
-                ←
+                <ArrowLeftIcon width="13" height="13" />
               </button>
               <button
                 type="button"
@@ -728,7 +700,7 @@ export default function Home() {
                 disabled={checkpointIdx === CHECKPOINTS.length - 1}
                 onClick={() => jumpToCheckpoint(1)}
               >
-                →
+                <ArrowIcon width="13" height="13" />
               </button>
             </div>
 
@@ -743,8 +715,8 @@ export default function Home() {
                 aria-controls="vante-menu-overlay"
                 onClick={() => setMenuOpen(true)}
               >
-                Menu
-                <b aria-hidden="true" />
+                <span>Menu</span>
+                <MenuIcon width="14" height="14" />
               </button>
             </nav>
           </header>
@@ -755,14 +727,6 @@ export default function Home() {
               archive.
             </p>
             <div className="mid" aria-label="Portfolio sections">
-              <button
-                type="button"
-                className="mid__btn"
-                onClick={openWidgetStack}
-              >
-                SMART STACK ↑
-              </button>
-              <s>/</s>
               <Link to="/catalog">CATALOG</Link>
               <s>/</s>
               <Link to="/media">MEDIA</Link>
@@ -776,19 +740,7 @@ export default function Home() {
             </Link>
           </footer>
 
-          <button
-            type="button"
-            className={`vante-stack-cue${gridReady && !widgetOpen ? ' is-visible' : ''}`}
-            onClick={openWidgetStack}
-            tabIndex={gridReady && !widgetOpen ? 0 : -1}
-            aria-label="Open smart widget stack overlay"
-          >
-            Smart Stack ↑
-          </button>
-
           <div id="name" ref={nameRef} aria-hidden="true" />
-
-          <ArtistDashboard isOpen={widgetOpen} onCloseToGrid={closeWidgetToGrid} />
         </section>
       </div>
 
@@ -806,7 +758,8 @@ export default function Home() {
             </Link>
             <div className="acts">
               <button type="button" className="acts__menu" onClick={() => setMenuOpen(false)}>
-                Close ✕
+                <span>Close</span>
+                <CloseIcon width="13" height="13" />
               </button>
             </div>
           </div>
@@ -857,7 +810,8 @@ export default function Home() {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      {profile.label} ↗
+                      <span>{profile.label}</span>
+                      <ExternalIcon width="11" height="11" />
                     </a>
                   ))}
                 </div>

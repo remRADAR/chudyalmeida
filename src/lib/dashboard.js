@@ -11,27 +11,6 @@ import { featuredRelease } from './catalog.js';
 const SPOTIFY_PATH_RE = /^\/(album|track|playlist|artist|episode|show)\/([A-Za-z0-9]+)(?:\/|$)/;
 const YOUTUBE_ID_RE = /^[A-Za-z0-9_-]{11}$/;
 
-export const WIDGET_SCROLL_THRESHOLD = 0.91;
-
-export const STACK_CARDS = [
-  { id: 'overview', index: '01', label: 'All-in-One' },
-  { id: 'release', index: '02', label: 'Latest Release' },
-  { id: 'players', index: '03', label: 'Players' },
-  { id: 'media', index: '04', label: 'Press & Social' },
-];
-
-/**
- * Determines whether the smart widget stack overlay should be visible on top of the 3D stage.
- */
-export function shouldRevealWidgetStack(
-  progress,
-  { forcedOpen = false, dismissed = false } = {},
-) {
-  if (forcedOpen) return true;
-  if (dismissed) return false;
-  return Number(progress) >= WIDGET_SCROLL_THRESHOLD;
-}
-
 /**
  * Converts a canonical Spotify open.spotify.com URL into a dark-themed embed URL.
  * Returns null if the URL is invalid or not a supported Spotify resource.

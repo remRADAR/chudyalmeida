@@ -2,6 +2,7 @@ import { createContext, useContext, useMemo, useState } from 'react';
 import { videos } from '../content/media.js';
 import { artist } from '../content/artist.js';
 import { ReleaseArtwork } from './ReleaseArtwork.jsx';
+import { ArrowIcon, ArrowLeftIcon, CloseIcon, ExternalIcon } from './Icons.jsx';
 
 const RadioContext = createContext(null);
 
@@ -55,10 +56,18 @@ function RadioDock({ queue, active, activeIndex, stop, step }) {
         </div>
         {queue.length < 2 && <small>Only one confirmed playable source is available. More catalogue audio awaits verified stream URLs.</small>}
         <div className="radio-dock__actions" aria-label="Playlist controls">
-          <button type="button" onClick={() => step(-1)} disabled={queue.length < 2} aria-label="Previous track">Previous</button>
-          <button type="button" onClick={() => step(1)} disabled={queue.length < 2} aria-label="Next track">Next</button>
-          <a href={active.url} target="_blank" rel="noopener noreferrer">Open source</a>
-          <button type="button" onClick={stop} aria-label="Stop and close player">Close</button>
+          <button type="button" className="btn btn--ghost btn--sm" onClick={() => step(-1)} disabled={queue.length < 2} aria-label="Previous track">
+            <ArrowLeftIcon width="13" height="13" /> Prev
+          </button>
+          <button type="button" className="btn btn--ghost btn--sm" onClick={() => step(1)} disabled={queue.length < 2} aria-label="Next track">
+            Next <ArrowIcon width="13" height="13" />
+          </button>
+          <a className="btn btn--ghost btn--sm" href={active.url} target="_blank" rel="noopener noreferrer">
+            Open <ExternalIcon width="12" height="12" />
+          </a>
+          <button type="button" className="btn btn--ghost btn--sm" onClick={stop} aria-label="Stop and close player">
+            <CloseIcon width="13" height="13" /> Close
+          </button>
         </div>
       </div>
       <div className="radio-dock__frame">

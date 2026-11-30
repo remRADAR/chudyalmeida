@@ -1,13 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  STACK_CARDS,
-  WIDGET_SCROLL_THRESHOLD,
   buildYouTubeEmbedUrl,
   buildYouTubeThumbUrl,
   extractSpotifyEmbed,
   getDashboardData,
-  shouldRevealWidgetStack,
 } from '../src/lib/dashboard.js';
 
 test('extractSpotifyEmbed transforms verified open.spotify.com links into dark embed URLs', () => {
@@ -55,15 +52,4 @@ test('getDashboardData assembles latest release, embeds, press, and social chann
   assert.equal(data.officialVideos[0].id, 'matimba-official');
   assert.equal(data.pressHighlights.length, 3);
   assert.equal(data.socialProfiles.length, 6);
-});
-
-test('shouldRevealWidgetStack triggers overlay after the 3D stage settles and respects overrides', () => {
-  assert.equal(STACK_CARDS.length, 4);
-  assert.equal(STACK_CARDS[0].id, 'overview');
-  assert.equal(shouldRevealWidgetStack(0.5), false);
-  assert.equal(shouldRevealWidgetStack(0.88), false);
-  assert.equal(shouldRevealWidgetStack(WIDGET_SCROLL_THRESHOLD), true);
-  assert.equal(shouldRevealWidgetStack(1), true);
-  assert.equal(shouldRevealWidgetStack(0.88, { forcedOpen: true }), true);
-  assert.equal(shouldRevealWidgetStack(0.99, { dismissed: true }), false);
 });

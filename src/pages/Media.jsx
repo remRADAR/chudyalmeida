@@ -1,7 +1,10 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { promoReel, videos, channels, photography, mediaDisclosure } from '../content/media.js';
+import { artist } from '../content/artist.js';
+import { buildYouTubeEmbedUrl, buildYouTubeThumbUrl } from '../lib/dashboard.js';
 import { useRevealOnMount } from '../components/Img.jsx';
 import { PageTitle } from '../components/MotionKit.jsx';
+import { WidgetFrame } from '../components/WidgetFrame.jsx';
 import { ExternalIcon, PlayIcon } from '../components/Icons.jsx';
 import { SocialCards } from '../components/SocialCards.jsx';
 
@@ -17,7 +20,7 @@ function VideoPlayer({ video, poster = true }) {
         aria-label={`Play ${video.title} — official Chudy Almeida video`}
       >
         <img
-          src={`https://i.ytimg.com/vi/${video.videoId}/hqdefault.jpg`}
+          src={buildYouTubeThumbUrl(video.videoId)}
           alt=""
           width="480"
           height="360"
@@ -37,7 +40,7 @@ function VideoPlayer({ video, poster = true }) {
   return (
     <div className="player">
       <iframe
-        src={`https://www.youtube-nocookie.com/embed/${video.videoId}?rel=0&modestbranding=1&playsinline=1&autoplay=1`}
+        src={buildYouTubeEmbedUrl(video.videoId, { autoplay: true })}
         title={`${video.title} — official Chudy Almeida video`}
         loading="lazy"
         allow="autoplay; encrypted-media; picture-in-picture; web-share; compute-pressure"
@@ -48,13 +51,31 @@ function VideoPlayer({ video, poster = true }) {
   );
 }
 
+const SHORT_TITLES = {
+  'matimba-official': 'Matimba',
+  'unshakable-ep-channel': 'Unshakable',
+  'issues-official': 'Issues',
+  'kuma-official': 'Kuma',
+};
+
 export default function Media() {
   const ref = useRevealOnMount();
-  const lead = videos.find((video) => video.id === 'matimba-official') ?? videos[0];
+  const [selectedVisual, setSelectedVisual] = useState('reel');
+  const [ytActive, setYtActive] = useState(false);
+
+  const activeVideo = useMemo(
+    () => videos.find((v) => v.id === selectedVisual) ?? null,
+    [selectedVisual],
+  );
+
+  const selectVisual = (id) => {
+    setSelectedVisual(id);
+    setYtActive(false);
+  };
 
   return (
     <main ref={ref} id="main">
-      <div className="wrap page-head">
+      <div className="wrap page-head page-head--compact">
         <p className="eyebrow" data-reveal>Visual world</p>
         <div className="page-head__row">
           <PageTitle accent=".">Media</PageTitle>
@@ -73,69 +94,159 @@ export default function Media() {
             </div>
           </div>
         </div>
-        <p className="lede" style={{ marginTop: '1.5rem' }} data-reveal>
-          Promotional stage reel, studio photography and official YouTube releases gathered in one visual archive.
-        </p>
       </div>
 
-      <section className="section section--flush" aria-labelledby="reel-heading">
+      <section className="section section--widget" aria-labelledby="reel-heading">
         <div className="wrap">
-          <div className="section-head" data-reveal>
-            <div className="section-head__title">
-              <p className="eyebrow">Promotional reel</p>
-              <h2 className="h2" id="reel-heading">{promoReel.title}</h2>
-            </div>
-          </div>
+          <WidgetFrame
+            kicker="01 · Visual World"
+            title={activeVideo ? activeVideo.title : promoReel.title}
+            panelKey={selectedVisual}
+            controls={(
+              <div className="dash-tabs" role="tablist" aria-label="Featured visual selector">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={selectedVisual === 'reel'}
+                  className={`dash-tab${selectedVisual === 'reel' ? ' is-active' : ''}`}
+                  onClick={() => selectVisual('reel')}
+                >
+                  Stage Reel
+                </button>
+                {videos.map((v) => (
+                  <button
+                    key={v.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={selectedVisual === v.id}
+                    className={`dash-tab${selectedVisual === v.id ? ' is-active' : ''}`}
+                    onClick={() => selectVisual(v.id)}
+                  >
+                    {SHORT_TITLES[v.id] ?? v.title}
+                  </button>
+                ))}
+              </div>
+            )}
+            actions={(
+              <a
+                className="btn btn--sm"
+                href={activeVideo ? activeVideo.url : artist.links.youtube}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                YouTube <ExternalIcon />
+              </a>
+            )}
+          >
+            <div className="wf-split wf-split--stage">
+              <div className="wf-stage-media">
+                {selectedVisual === 'reel' || !activeVideo ? (
+                  <div className="dash-visual-stage dash-visual-stage--fill">
+                    <video
+                      className="dash-video-el"
+                      src={promoReel.src}
+                      poster={promoReel.poster}
+                      controls
+                      muted
+                      loop
+                      playsInline
+                      preload="auto"
+                      onLoadedData={(e) => e.currentTarget.classList.add('is-loaded')}
+                    />
+                  </div>
+                ) : (
+                  <div className="dash-visual-stage dash-visual-stage--fill">
+                    {ytActive ? (
+                      <iframe
+                        className="dash-iframe"
+                        src={buildYouTubeEmbedUrl(activeVideo.videoId, { autoplay: true })}
+                        title={`${activeVideo.title} — official Chudy Almeida YouTube visual`}
+                        allow="autoplay; encrypted-media; picture-in-picture; web-share"
+                        referrerPolicy="strict-origin-when-cross-origin"
+                        allowFullScreen
+                      />
+                    ) : (
+                      <button
+                        type="button"
+                        className="player player--facade dash-yt-facade"
+                        onClick={() => setYtActive(true)}
+                        aria-label={`Play ${activeVideo.title} YouTube visual`}
+                      >
+                        <img
+                          src={buildYouTubeThumbUrl(activeVideo.videoId)}
+                          alt={`${activeVideo.title} thumbnail`}
+                          decoding="async"
+                          ref={(el) => {
+                            if (el?.complete) el.classList.add('is-loaded');
+                          }}
+                          onLoad={(e) => e.currentTarget.classList.add('is-loaded')}
+                          onError={(e) => e.currentTarget.classList.add('is-loaded')}
+                        />
+                        <span className="player__play" aria-hidden="true">
+                          <PlayIcon />
+                        </span>
+                      </button>
+                    )}
+                  </div>
+                )}
+              </div>
 
-          <div className="promo-reel-card" data-reveal data-reveal-delay="1">
-            <video
-              src={promoReel.src}
-              poster={promoReel.poster}
-              controls
-              muted
-              loop
-              playsInline
-              preload="auto"
-              onLoadedData={(e) => e.currentTarget.classList.add('is-loaded')}
-            />
-            <div className="promo-reel-card__meta">
-              <span className="eyebrow eyebrow--plain">{promoReel.subtitle}</span>
-              <span className="micro">1280 × 720 · Stage &amp; showcase reel</span>
-            </div>
-          </div>
-        </div>
-      </section>
+              <div className="wf-panel">
+                <div className="wf-panel__head">
+                  <p className="eyebrow eyebrow--plain">
+                    {activeVideo ? `${activeVideo.kind} · ${activeVideo.year}` : 'Promotional Reel · HD'}
+                  </p>
+                  <h2 className="dash-focus-title wf-panel__heading" id="reel-heading">
+                    {activeVideo ? activeVideo.title : promoReel.title}
+                  </h2>
+                  <p className="dash-focus-summary">
+                    {activeVideo
+                      ? `${activeVideo.subtitle}. Confirmed via ${activeVideo.confirmedBy}.`
+                      : `${promoReel.subtitle}. Official stage and studio cuts from Maputo.`}
+                  </p>
+                </div>
 
-      <section className="section section--flush" aria-labelledby="videos-heading">
-        <div className="wrap">
-          <div className="section-head" data-reveal>
-            <div className="section-head__title">
-              <p className="eyebrow">Official video</p>
-              <h2 className="h2" id="videos-heading">{lead.title}</h2>
-            </div>
-            <a
-              className="link-arrow"
-              href={lead.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Watch ${lead.title} on YouTube (opens in a new tab)`}
-            >
-              Open on YouTube <ExternalIcon />
-            </a>
-          </div>
+                <ol className="dash-tracks dash-tracks--spacious" aria-label="Official visual queue">
+                  <li className="dash-track">
+                    <span className="dash-track__num">00</span>
+                    <span className="dash-track__name">{promoReel.title}</span>
+                    <button
+                      type="button"
+                      className={`dash-track__play${selectedVisual === 'reel' ? ' is-active' : ''}`}
+                      onClick={() => selectVisual('reel')}
+                    >
+                      Reel
+                    </button>
+                  </li>
+                  {videos.map((v, idx) => (
+                    <li className="dash-track" key={v.id}>
+                      <span className="dash-track__num">{String(idx + 1).padStart(2, '0')}</span>
+                      <span className="dash-track__name">{v.title}</span>
+                      <button
+                        type="button"
+                        className={`dash-track__play${selectedVisual === v.id ? ' is-active' : ''}`}
+                        onClick={() => {
+                          setSelectedVisual(v.id);
+                          setYtActive(true);
+                        }}
+                      >
+                        Play
+                      </button>
+                    </li>
+                  ))}
+                </ol>
 
-          <div className="video-feature" data-reveal data-reveal-delay="1">
-            <VideoPlayer video={lead} poster={false} />
-            <div>
-              <p className="eyebrow eyebrow--plain">{lead.subtitle}</p>
-              <p className="body" style={{ marginTop: '1rem' }}>
-                Published on the artist’s official channel. Watch it here, or open the verified source in a new tab.
-              </p>
-              <p className="micro" style={{ marginTop: '1.25rem' }}>
-                Verified via {lead.confirmedBy}
-              </p>
+                <div className="wf-panel__foot">
+                  <a className="btn btn--ghost btn--sm" href="#all-videos-heading">
+                    Full archive
+                  </a>
+                  <a className="btn btn--ghost btn--sm" href="#gallery-heading">
+                    {photography.length} Promo stills
+                  </a>
+                </div>
+              </div>
             </div>
-          </div>
+          </WidgetFrame>
         </div>
       </section>
 

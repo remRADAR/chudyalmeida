@@ -1,8 +1,11 @@
+import { Link } from 'react-router-dom';
 import { press, pressNote } from '../content/press.js';
 import { useRevealOnMount } from '../components/Img.jsx';
 import { PageTitle } from '../components/MotionKit.jsx';
+import { WidgetFrame } from '../components/WidgetFrame.jsx';
 import { ExtLink, Verified } from '../components/ReleaseRow.jsx';
 import { ReleaseArtwork } from '../components/ReleaseArtwork.jsx';
+import { ArrowIcon, ExternalIcon } from '../components/Icons.jsx';
 import { useSpringHover } from '../motion/hooks.js';
 import { SPRINGS } from '../motion/spec.js';
 
@@ -68,7 +71,7 @@ export default function Press() {
 
   return (
     <main ref={ref} id="main">
-      <div className="wrap page-head">
+      <div className="wrap page-head page-head--compact">
         <p className="eyebrow" data-reveal>Editorial</p>
         <div className="page-head__row">
           <PageTitle accent=".">Press</PageTitle>
@@ -87,11 +90,85 @@ export default function Press() {
             </div>
           </div>
         </div>
-        <p className="lede" style={{ marginTop: '1.5rem' }} data-reveal>
-          Media coverage and editorial features, newest first. Items that could not be verified are kept
-          in the record but are not linked.
-        </p>
       </div>
+
+      <section className="section section--widget" aria-label="Press highlights">
+        <div className="wrap">
+          <WidgetFrame
+            kicker="05 · Editorial"
+            title="Verified Interviews & Profiles"
+            panelKey="press-frame"
+            actions={(
+              <Link className="btn btn--sm" to="/artist">
+                Artist EPK <ArrowIcon />
+              </Link>
+            )}
+          >
+            <div className="wf-split wf-split--portrait">
+              <div className="wf-media-portrait">
+                <img
+                  src="/media/promo/image-2.jpg"
+                  alt="Chudy Almeida press feature portrait"
+                  decoding="async"
+                  ref={(el) => {
+                    if (el?.complete) el.classList.add('is-loaded');
+                  }}
+                  onLoad={(e) => e.currentTarget.classList.add('is-loaded')}
+                  onError={(e) => e.currentTarget.classList.add('is-loaded')}
+                />
+                <div className="dash-release__scrim" aria-hidden="true" />
+                <div className="dash-release__overlay">
+                  <span className="eyebrow eyebrow--plain">Editorial Archive</span>
+                  <p className="dash-release__title">Press &amp; Media</p>
+                </div>
+              </div>
+
+              <div className="wf-panel">
+                <div className="wf-panel__head">
+                  <p className="eyebrow eyebrow--plain">Selected coverage</p>
+                  <p className="dash-focus-summary">
+                    Media features and profiles published in their original wording, newest first.
+                  </p>
+                </div>
+
+                <div className="dash-press-cards">
+                  {press.map((item) => {
+                    const Tag = item.url ? 'a' : 'div';
+                    const props = item.url
+                      ? { href: item.url, target: '_blank', rel: 'noopener noreferrer' }
+                      : {};
+                    return (
+                      <Tag key={item.id} className="dash-press-card" {...props}>
+                        <div className="dash-press-card__top">
+                          <span className="eyebrow eyebrow--plain">
+                            {item.outlet} · {item.dateLabel}
+                          </span>
+                          {item.url ? (
+                            <ExternalIcon />
+                          ) : (
+                            <span className="micro">Archive only</span>
+                          )}
+                        </div>
+                        <strong>{item.title}</strong>
+                        <p>{item.summary}</p>
+                      </Tag>
+                    );
+                  })}
+                </div>
+
+                <div className="wf-panel__foot">
+                  <Link className="btn btn--ghost btn--sm" to="/media">
+                    Media Archive <ArrowIcon />
+                  </Link>
+                  <a className="btn btn--ghost btn--sm" href="#press-list-heading">
+                    Full citations
+                  </a>
+                </div>
+              </div>
+            </div>
+          </WidgetFrame>
+        </div>
+      </section>
 
       <section className="section section--flush" aria-labelledby="press-list-heading">
         <div className="wrap">

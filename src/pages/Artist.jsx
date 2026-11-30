@@ -3,8 +3,9 @@ import { sources } from '../content/sources.js';
 import { catalogStats } from '../lib/catalog.js';
 import { useRevealOnMount } from '../components/Img.jsx';
 import { PageTitle } from '../components/MotionKit.jsx';
+import { WidgetFrame } from '../components/WidgetFrame.jsx';
 import { Verified } from '../components/ReleaseRow.jsx';
-import { ChevronIcon, DownloadIcon, ExternalIcon } from '../components/Icons.jsx';
+import { ChevronIcon, DownloadIcon, ExternalIcon, PlatformIcon } from '../components/Icons.jsx';
 import { SocialCards } from '../components/SocialCards.jsx';
 import { art } from '../lib/artwork.js';
 
@@ -15,7 +16,7 @@ export default function Artist() {
 
   return (
     <main ref={ref} id="main">
-      <div className="wrap page-head">
+      <div className="wrap page-head page-head--compact">
         <p className="eyebrow" data-reveal>Artist profile &amp; press kit</p>
         <div className="page-head__row">
           <PageTitle>{artist.displayName}</PageTitle>
@@ -36,60 +37,109 @@ export default function Artist() {
         </div>
       </div>
 
-      {/* ------------------------------------------------------------ bio */}
-      <section className="section section--flush" aria-labelledby="bio-heading">
+      {/* --------------------------------------------------- studio frame */}
+      <section className="section section--widget" aria-labelledby="bio-heading">
         <div className="wrap">
-          <div className="epk">
-            <div className="epk__portrait" data-reveal>
-              <img
-                src={art.profilePortrait.src}
-                alt={art.profilePortrait.alt}
-                width={art.profilePortrait.width}
-                height={art.profilePortrait.height}
-                decoding="async"
-                fetchpriority="high"
-                ref={(el) => {
-                  if (el?.complete) el.classList.add('is-loaded');
-                }}
-                onLoad={(e) => e.currentTarget.classList.add('is-loaded')}
-                onError={(e) => e.currentTarget.classList.add('is-loaded')}
-              />
-              <span className="epk__portrait-caption">Artist file · {new Date().getFullYear()}</span>
-            </div>
-
-            <div data-reveal data-reveal-delay="1">
-              <p className="eyebrow" id="bio-heading">Biography</p>
-              <div className="bio" style={{ marginTop: '1.1rem' }}>
-                {artist.longBio.map((para) => (
-                  <p key={para.slice(0, 32)}>{para}</p>
-                ))}
+          <WidgetFrame
+            kicker="03 · Artist & EPK"
+            title={`${artist.displayName} — ${artist.originLine}`}
+            panelKey="artist-frame"
+            actions={(
+              <a className="btn btn--sm" href={EPK_PATH} download>
+                Download EPK <DownloadIcon />
+              </a>
+            )}
+          >
+            <div className="wf-split wf-split--portrait">
+              <div className="wf-media-portrait">
+                <img
+                  src={art.profilePortrait.src}
+                  alt={art.profilePortrait.alt}
+                  width={art.profilePortrait.width}
+                  height={art.profilePortrait.height}
+                  decoding="async"
+                  fetchpriority="high"
+                  ref={(el) => {
+                    if (el?.complete) el.classList.add('is-loaded');
+                  }}
+                  onLoad={(e) => e.currentTarget.classList.add('is-loaded')}
+                  onError={(e) => e.currentTarget.classList.add('is-loaded')}
+                />
+                <div className="dash-release__scrim" aria-hidden="true" />
+                <div className="dash-release__overlay">
+                  <span className="eyebrow eyebrow--plain">Maputo · Independent</span>
+                  <p className="dash-release__title">{artist.displayName}</p>
+                </div>
               </div>
 
-              <dl className="fact-grid">
-                <div>
-                  <dt>Name</dt>
-                  <dd>{artist.displayName}</dd>
+              <div className="wf-panel">
+                <div className="wf-panel__head">
+                  <p className="eyebrow eyebrow--plain" id="bio-heading">Artist dossier</p>
+                  <p className="dash-focus-summary">{artist.longBio[0]}</p>
                 </div>
-                <div>
-                  <dt>Based</dt>
-                  <dd>{artist.originLine}</dd>
-                </div>
-                <div>
-                  <dt>Label</dt>
-                  <dd>{artist.label} (independent)</dd>
-                </div>
-                <div>
-                  <dt>Genres</dt>
-                  <dd>{artist.genres.join(', ')}</dd>
-                </div>
-              </dl>
 
-              <div className="tag-row" style={{ marginTop: '1.5rem' }}>
-                {artist.themes.map((t) => (
-                  <span className="badge" key={t}>{t}</span>
-                ))}
+                <dl className="wf-facts">
+                  <div>
+                    <dt>Based</dt>
+                    <dd>{artist.originLine}</dd>
+                  </div>
+                  <div>
+                    <dt>Label</dt>
+                    <dd>{artist.label}</dd>
+                  </div>
+                  <div>
+                    <dt>Genres</dt>
+                    <dd>{artist.genres.join(' · ')}</dd>
+                  </div>
+                  <div>
+                    <dt>Management</dt>
+                    <dd>{artist.contact.management}</dd>
+                  </div>
+                </dl>
+
+                <div className="dash-social-grid" aria-label="Verified channels">
+                  {artist.profileLinks.map((profile) => (
+                    <a
+                      key={profile.id}
+                      href={profile.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="dash-social-tile"
+                    >
+                      <span className="dash-social-tile__icon" aria-hidden="true">
+                        <PlatformIcon kind={profile.id} width="15" height="15" />
+                      </span>
+                      <div className="dash-social-tile__copy">
+                        <strong>{profile.label}</strong>
+                        <span>{profile.handle}</span>
+                      </div>
+                      <ExternalIcon className="dash-social-tile__arrow" width="11" height="11" />
+                    </a>
+                  ))}
+                </div>
+
+                <div className="wf-panel__foot">
+                  <a className="btn btn--ghost btn--sm" href="#contact">
+                    Management &amp; Enquiries
+                  </a>
+                  <a className="btn btn--ghost btn--sm" href={EPK_PATH} target="_blank" rel="noopener noreferrer">
+                    View PDF <ExternalIcon />
+                  </a>
+                </div>
               </div>
             </div>
+          </WidgetFrame>
+
+          <div className="bio" style={{ marginTop: '2.5rem' }} data-reveal>
+            {artist.longBio.map((para) => (
+              <p key={para.slice(0, 32)}>{para}</p>
+            ))}
+          </div>
+
+          <div className="tag-row" style={{ marginTop: '1.5rem' }} data-reveal>
+            {artist.themes.map((t) => (
+              <span className="badge" key={t}>{t}</span>
+            ))}
           </div>
         </div>
       </section>

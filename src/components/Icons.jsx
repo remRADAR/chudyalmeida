@@ -1,13 +1,13 @@
 /**
- * Crisp architectural inline SVG icons unified for dark monochrome surfaces.
- * Avoids external icon-font dependencies and keeps strokes optical-weight balanced.
+ * Architectural inline SVG vector icons unified for dark obsidian surfaces.
+ * Uses consistent 1.5px optical stroke weight and balanced geometric coordinates.
  */
 
 const strokeProps = {
   viewBox: '0 0 24 24',
   fill: 'none',
   stroke: 'currentColor',
-  strokeWidth: 1.6,
+  strokeWidth: 1.5,
   strokeLinecap: 'round',
   strokeLinejoin: 'round',
   'aria-hidden': true,
@@ -16,18 +16,54 @@ const strokeProps = {
 
 export function ExternalIcon(props) {
   return (
-    <svg {...strokeProps} width="14" height="14" {...props}>
+    <svg {...strokeProps} width="13" height="13" {...props}>
       <path d="M7 17 17 7" />
-      <path d="M9 7h8v8" />
+      <path d="M9.5 7H17v7.5" />
     </svg>
   );
 }
 
 export function ArrowIcon(props) {
   return (
-    <svg {...strokeProps} width="16" height="16" {...props}>
-      <path d="M5 12h14" />
-      <path d="m13 6 6 6-6 6" />
+    <svg {...strokeProps} width="15" height="15" {...props}>
+      <path d="M4.5 12h15" />
+      <path d="m13.5 6.5 6 5.5-6 5.5" />
+    </svg>
+  );
+}
+
+export function ArrowLeftIcon(props) {
+  return (
+    <svg {...strokeProps} width="15" height="15" {...props}>
+      <path d="M19.5 12h-15" />
+      <path d="m10.5 6.5-6 5.5 6 5.5" />
+    </svg>
+  );
+}
+
+export function ArrowUpIcon(props) {
+  return (
+    <svg {...strokeProps} width="14" height="14" {...props}>
+      <path d="M12 19V5" />
+      <path d="m6.5 10.5 5.5-5.5 5.5 5.5" />
+    </svg>
+  );
+}
+
+export function CloseIcon(props) {
+  return (
+    <svg {...strokeProps} width="14" height="14" {...props}>
+      <path d="M6.5 6.5 17.5 17.5" />
+      <path d="M17.5 6.5 6.5 17.5" />
+    </svg>
+  );
+}
+
+export function MenuIcon(props) {
+  return (
+    <svg {...strokeProps} width="15" height="15" {...props}>
+      <path d="M4 8.5h16" />
+      <path d="M4 15.5h16" />
     </svg>
   );
 }
@@ -35,7 +71,7 @@ export function ArrowIcon(props) {
 export function ChevronIcon(props) {
   return (
     <svg {...strokeProps} width="14" height="14" {...props}>
-      <path d="m9 6 6 6-6 6" />
+      <path d="m9 6.5 6 5.5-6 5.5" />
     </svg>
   );
 }
@@ -51,17 +87,17 @@ export function PlayIcon(props) {
       height="18"
       {...props}
     >
-      <path d="M8.5 5.75v12.5L19 12 8.5 5.75Z" />
+      <path d="M8.5 6.2c0-.55.6-.88 1.07-.6l9.65 5.8c.46.27.46.93 0 1.2l-9.65 5.8a.7.7 0 0 1-1.07-.6V6.2Z" />
     </svg>
   );
 }
 
 export function DownloadIcon(props) {
   return (
-    <svg {...strokeProps} width="15" height="15" {...props}>
-      <path d="M12 4v11" />
-      <path d="m7.5 11.5 4.5 4.5 4.5-4.5" />
-      <path d="M5 20h14" />
+    <svg {...strokeProps} width="14" height="14" {...props}>
+      <path d="M12 4.5v10.5" />
+      <path d="m7.5 10.75 4.5 4.5 4.5-4.5" />
+      <path d="M5 19.5h14" />
     </svg>
   );
 }
@@ -78,8 +114,8 @@ export function AlertIcon(props) {
   return (
     <svg {...strokeProps} width="11" height="11" {...props}>
       <circle cx="12" cy="12" r="9" />
-      <path d="M12 8v5" />
-      <path d="M12 16.25h.01" />
+      <path d="M12 8.25v4.5" />
+      <circle cx="12" cy="16" r="0.6" fill="currentColor" stroke="none" />
     </svg>
   );
 }
@@ -99,13 +135,13 @@ export function PlatformIcon({ kind, ...props }) {
     viewBox: '0 0 24 24',
     fill: 'none',
     stroke: 'currentColor',
-    strokeWidth: 1.65,
+    strokeWidth: 1.5,
     strokeLinecap: 'round',
     strokeLinejoin: 'round',
     'aria-hidden': true,
     focusable: false,
-    width: 20,
-    height: 20,
+    width: 18,
+    height: 18,
     ...props,
   };
 
@@ -113,9 +149,9 @@ export function PlatformIcon({ kind, ...props }) {
     return (
       <svg {...common}>
         <circle cx="12" cy="12" r="9" />
-        <path d="M7.5 9.6c3.2-.9 6.6-.6 9.3.9" />
-        <path d="M8.3 12.6c2.6-.7 5.4-.4 7.6.8" />
-        <path d="M9.1 15.5c2-.4 4.1-.2 5.9.7" />
+        <path d="M7.6 9.7c3.1-.85 6.4-.55 9.1.85" />
+        <path d="M8.4 12.6c2.5-.65 5.2-.4 7.3.75" />
+        <path d="M9.2 15.4c1.9-.4 3.9-.2 5.6.65" />
       </svg>
     );
   }
@@ -134,7 +170,7 @@ export function PlatformIcon({ kind, ...props }) {
   if (kind === 'audiomack') {
     return (
       <svg {...common}>
-        <path d="M3.5 14.5h2l1.8-5 2.4 8 2.6-11 2.4 10 2-4.5 1.8 2.5h2" />
+        <path d="M3.5 14.5h2l1.8-5 2.4 8 2.6-10.5 2.4 9.5 2-4.2 1.8 2.2h2" />
       </svg>
     );
   }
@@ -142,7 +178,7 @@ export function PlatformIcon({ kind, ...props }) {
   if (kind === 'youtube') {
     return (
       <svg {...common}>
-        <rect x="2.5" y="5.5" width="19" height="13" rx="3.8" />
+        <rect x="2.75" y="5.5" width="18.5" height="13" rx="3.8" />
         <path d="M10.2 9.4 15.2 12l-5 2.6V9.4Z" fill="currentColor" stroke="none" />
       </svg>
     );
@@ -152,7 +188,7 @@ export function PlatformIcon({ kind, ...props }) {
     return (
       <svg {...common}>
         <rect x="3.5" y="3.5" width="17" height="17" rx="4.5" />
-        <circle cx="12" cy="12" r="4" />
+        <circle cx="12" cy="12" r="3.9" />
         <circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none" />
       </svg>
     );
