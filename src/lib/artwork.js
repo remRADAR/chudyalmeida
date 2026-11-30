@@ -19,6 +19,12 @@ export function isCoverPending(release) {
 }
 
 export const art = {
+  stageBackdrop: {
+    src: '/media/og-chudyalmeida.jpg',
+    alt: 'Chudy Almeida performing live on stage.',
+    width: 1200,
+    height: 630,
+  },
   heroWide: {
     src: '/media/promo/image-1.jpg',
     alt: 'Chudy Almeida performing live on stage with cobalt blue hair and a microphone.',

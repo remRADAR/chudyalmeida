@@ -1,0 +1,41 @@
+/*
+ * Stage backdrop — a dimmed, approved performance photograph sitting behind
+ * the CHUDY / ALMEIDA type and the transparent WebGL canvas. Visible before
+ * the scroll; the Home scroll loop fades it out as the ribbon scrolls in.
+ */
+
+.stage-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.34;
+  pointer-events: none;
+}
+
+.stage-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 32%;
+  filter: saturate(0.8) contrast(1.04) brightness(0.9);
+}
+
+.stage-bg__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 10, 11, 0.62) 0%,
+    rgba(10, 10, 11, 0.3) 42%,
+    rgba(10, 10, 11, 0.34) 60%,
+    rgba(10, 10, 11, 0.78) 100%
+  );
+}
+
+/* The pre-scroll frame reads emptiest on tall screens, so let the photo
+   carry a little more presence there. */
+@media (max-width: 720px) {
+  .stage-bg {
+    opacity: 0.42;
+  }
+}

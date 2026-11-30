@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import * as THREE from 'three';
 import { artist } from '../content/artist.js';
+import { art } from '../lib/artwork.js';
 import { nav } from '../content/site.js';
 import { soloReleases } from '../content/releases.js';
 import {
@@ -80,6 +81,7 @@ export default function Home() {
   const l1Ref = useRef(null);
   const l2Ref = useRef(null);
   const capRef = useRef(null);
+  const stageBgRef = useRef(null);
   const hintRef = useRef(null);
   const pagerRef = useRef(null);
   const crossRef = useRef(null);
@@ -468,6 +470,11 @@ export default function Home() {
         setGridReady(readyNow);
       }
 
+      // The stage backdrop photo is a pre-scroll texture: full presence at the
+      // top of the page, gone by half the ribbon scroll so the 3D stage owns
+      // the frame once the cards arrive.
+      const stageBg = stageBgRef.current;
+      if (stageBg) stageBg.style.opacity = (0.34 * (1 - clamp(pp * 2))).toFixed(3);
       stage.dataset.scrollProgress = pp.toFixed(3);
       stage.dataset.gridReady = readyNow ? 'true' : 'false';
       renderer.render(scene, camera);
@@ -634,6 +641,16 @@ export default function Home() {
               <span>ALMEIDA</span>
             </div>
           </h1>
+
+          <div className="stage-bg" ref={stageBgRef} aria-hidden="true">
+            <img
+              src={art.stageBackdrop.src}
+              alt=""
+              decoding="async"
+              loading="eager"
+            />
+            <span className="stage-bg__scrim" />
+          </div>
 
           <div id="cap" ref={capRef}>
             Sound, rhythm &amp; motion from Maputo.
