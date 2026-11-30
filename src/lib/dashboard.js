@@ -7,6 +7,7 @@ import { soloReleases } from '../content/releases.js';
 import { press } from '../content/press.js';
 import { promoReel, videos } from '../content/media.js';
 import { featuredRelease } from './catalog.js';
+import { coverFor } from './artwork.js';
 
 const SPOTIFY_PATH_RE = /^\/(album|track|playlist|artist|episode|show)\/([A-Za-z0-9]+)(?:\/|$)/;
 const YOUTUBE_ID_RE = /^[A-Za-z0-9_-]{11}$/;
@@ -60,6 +61,7 @@ export function buildYouTubeThumbUrl(videoId) {
  */
 export function getDashboardData() {
   const latest = featuredRelease();
+  const latestCover = coverFor(latest);
   const issuesSingle = soloReleases.find((r) => r.id === 'issues') ?? null;
 
   const epSpotify = latest.links.find((l) => l.platform === 'Spotify')?.url;
@@ -104,10 +106,15 @@ export function getDashboardData() {
   return {
     latest,
     recentReleases: soloReleases.slice(0, 4),
-    coverImage: {
-      src: '/media/promo/image-5.jpg',
-      alt: `${artist.displayName} — ${latest.title} promotional portrait`,
-    },
+    coverImage: latestCover
+      ? {
+          src: latestCover,
+          alt: `${artist.displayName} — ${latest.title} official cover artwork`,
+        }
+      : {
+          src: '/media/promo/image-5.jpg',
+          alt: `${artist.displayName} — ${latest.title} promotional portrait`,
+        },
     promoReel,
     spotifyModes,
     officialVideos,

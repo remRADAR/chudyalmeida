@@ -19,6 +19,7 @@ import './styles/chudy.css';
 import './styles/chudy-home.css';
 import './styles/vante.css';
 import './styles/stage-backdrop.css';
+import './styles/catalog-covers.css';
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>

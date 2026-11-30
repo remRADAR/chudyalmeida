@@ -1,4 +1,4 @@
-import { isCoverPending } from '../lib/artwork.js';
+import { coverFor, isCoverPending } from '../lib/artwork.js';
 
 /**
  * Release artwork plate.
@@ -10,6 +10,31 @@ export function ReleaseArtwork({ release, compact = false }) {
   const title = release?.title ?? 'Release';
   const kind = release?.kind ?? 'Music';
   const year = release?.year;
+  const cover = coverFor(release);
+
+  if (cover) {
+    return (
+      <div
+        className={`release-visual${compact ? ' release-visual--compact' : ''}`}
+        data-artwork="cleared"
+        role="img"
+        aria-label={`Official cover artwork for ${title}`}
+      >
+        <img
+          src={cover}
+          alt=""
+          decoding="async"
+          loading="lazy"
+          referrerPolicy="no-referrer"
+        />
+        <span className="release-visual__top">
+          {kind}
+          {year ? <> <i>·</i> {year}</> : null}
+        </span>
+      </div>
+    );
+  }
+
   const pending = isCoverPending(release);
 
   return (
